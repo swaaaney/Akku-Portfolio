@@ -1,0 +1,617 @@
+
+/* ========================================
+   THE ARTIST'S PERSONAL SKETCHBOOK
+   ======================================== */
+
+.artist-intro {
+    max-width: 650px;
+    line-height: 1.8;
+    margin-bottom: 45px;
+}
+
+.artist-sketchbook {
+    position: relative;
+    padding: clamp(25px, 5vw, 65px);
+
+    background-color: #eee4ce;
+
+    background-image:
+        repeating-linear-gradient(
+            0deg,
+            transparent,
+            transparent 29px,
+            #796c4b0b 29px,
+            #796c4b0b 30px
+        ),
+        radial-gradient(
+            ellipse at top left,
+            #fff9e9,
+            transparent 65%
+        );
+
+    color: #403a30;
+    border: 1px solid #b8a88a;
+
+    box-shadow:
+        8px 12px 0 #b6a78b,
+        15px 20px 35px #0002;
+}
+
+/* Notebook binding */
+
+.artist-sketchbook::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 12px;
+    width: 6px;
+
+    background: repeating-linear-gradient(
+        to bottom,
+        transparent 0 18px,
+        #827359 18px 23px,
+        transparent 23px 36px
+    );
+
+    opacity: .6;
+    pointer-events: none;
+}
+
+/* Sketchbook cover heading */
+
+.sketchbook-header {
+    position: relative;
+    text-align: center;
+    padding-bottom: 40px;
+    border-bottom: 1px solid #8b79584d;
+    margin-bottom: 60px;
+}
+
+.sketchbook-edition {
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: #89744f;
+}
+
+.sketchbook-star {
+    display: block;
+    font-size: 60px;
+    color: #b3914d;
+    margin: 20px 0 0;
+}
+
+.sketchbook-header h3 {
+    font-family: Georgia, serif;
+    font-size: clamp(35px, 6vw, 75px);
+    font-style: italic;
+    font-weight: normal;
+    color: #403a30;
+    margin: 10px 0 20px;
+}
+
+.sketchbook-header p {
+    font-family: Georgia, serif;
+    color: #6b604e;
+    font-style: italic;
+    max-width: 480px;
+    margin: 0 auto 25px;
+}
+
+.artist-signature {
+    display: block;
+    font-family: "Snell Roundhand",
+                 "Brush Script MT",
+                 Georgia,
+                 cursive;
+    font-size: 28px;
+    font-style: italic;
+    color: #9c654d;
+}
+
+/* Gallery composition */
+
+.artist-gallery {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 45px 30px;
+    align-items: start;
+}
+
+.artwork-card {
+    --art-accent: #a48a61;
+    --art-rotation: -2deg;
+
+    position: relative;
+    grid-column: auto;
+    min-width: 0;
+    margin: 0;
+    padding: 15px;
+
+    background: #fffaf0;
+    color: #403a30;
+
+    border: 1px solid #c6b99d;
+
+    box-shadow: 5px 8px 12px #46372225;
+
+    transform: rotate(var(--art-rotation));
+
+    transition:
+        transform .4s ease,
+        box-shadow .4s ease;
+}
+
+.artwork-card:hover,
+.artwork-card:focus-within {
+    transform: rotate(0deg) translateY(-8px);
+    box-shadow: 8px 15px 25px #46372235;
+    z-index: 2;
+}
+
+/* Individual artwork personalities */
+
+.artwork-mj {
+    --art-accent: #9f5353;
+    --art-rotation: -3deg;
+}
+
+.artwork-girls {
+    --art-accent: #b28d9d;
+    --art-rotation: 2deg;
+}
+
+.artwork-eren {
+    --art-accent: #687e67;
+    --art-rotation: -1.5deg;
+}
+
+.artwork-nobara {
+    --art-accent: #b67c4d;
+    --art-rotation: 2deg;
+    
+}
+
+.artwork-aki {
+    --art-accent: #667c96;
+    --art-rotation: -2deg;
+    
+}
+
+/* Decorative washi tape */
+
+.artwork-tape {
+    position: absolute;
+    top: -15px;
+    left: 50%;
+    width: 85px;
+    height: 29px;
+    background: var(--art-accent);
+    opacity: .55;
+    transform: translateX(-50%) rotate(-5deg);
+    z-index: 3;
+    pointer-events: none;
+
+    clip-path: polygon(
+        0 5%, 100% 0,
+        96% 20%, 100% 40%,
+        96% 60%, 100% 80%,
+        98% 100%, 0 95%,
+        4% 75%, 0 55%,
+        4% 35%
+    );
+}
+
+.artwork-index {
+    display: block;
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: #887b64;
+    margin-bottom: 10px;
+}
+
+/* Drawing display */
+
+.artwork-image-button {
+    position: relative;
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 1px solid #b7a98d66;
+    background: #f1e9d9;
+    cursor: zoom-in;
+    overflow: hidden;
+}
+
+.artwork-image-button:disabled {
+    cursor: default;
+    opacity: 1;
+}
+
+.artwork-image-button img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: auto;
+    object-fit: contain;
+    background: #f1e9d9;
+}
+
+.artwork-image-button img[hidden],
+.artwork-placeholder[hidden] {
+    display: none;
+}
+
+/* Temporary artwork placeholders */
+
+.artwork-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    aspect-ratio: 3 / 4;
+    padding: 15px;
+    box-sizing: border-box;
+
+    background: radial-gradient(
+        ellipse at center,
+        #fff9ed,
+        #e9deca
+    );
+
+    color: var(--art-accent);
+}
+
+.artwork-placeholder > span {
+    font-size: 55px;
+    font-family: Georgia, serif;
+}
+
+.artwork-placeholder em {
+    font-family: Georgia, serif;
+    font-size: clamp(18px, 2vw, 26px);
+}
+
+.artwork-placeholder small {
+    font-size: 9px;
+    letter-spacing: 1px;
+    color: #766a58;
+}
+
+/* Artwork captions */
+
+.artwork-card figcaption {
+    padding: 20px 5px 10px;
+    text-align: center;
+}
+
+.artwork-card figcaption h4 {
+    font-family: Georgia, serif;
+    font-size: clamp(19px, 2.5vw, 28px);
+    font-weight: normal;
+    font-style: italic;
+    color: #403a30;
+    margin: 0 0 8px;
+}
+
+.artwork-card figcaption p {
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: #786b55;
+    margin: 0;
+}
+
+/* Personal handwritten note */
+
+.artist-note {
+    position: relative;
+    max-width: 540px;
+    margin: 75px auto 45px;
+    padding: 35px;
+    text-align: center;
+
+    background: #f8efd9;
+    border: 1px solid #c5b28a;
+    transform: rotate(-1deg);
+
+    box-shadow: 5px 7px 12px #46372218;
+}
+
+.artist-note-star {
+    display: block;
+    font-size: 35px;
+    color: #b3914d;
+    margin-bottom: 15px;
+}
+
+.artist-note-label {
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: #89744f;
+}
+
+.artist-note p {
+    font-family: Georgia, serif;
+    font-size: 20px;
+    font-style: italic;
+    line-height: 1.8;
+    color: #554938;
+    margin: 20px 0;
+}
+
+.sketchbook-footer {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding-top: 25px;
+    border-top: 1px solid #8b79584d;
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: #89744f;
+}
+
+/* Night mode — candlelit paper */
+
+html[data-theme="night"] .artist-sketchbook {
+    background-color: #bfae8e;
+
+    background-image:
+        radial-gradient(
+            ellipse at 35% 15%,
+            #f5e5c6,
+            #c9b897 70%,
+            #a9987a
+        );
+
+    box-shadow:
+        8px 12px 0 #807158,
+        0 0 60px #d4af3722;
+}
+
+html[data-theme="night"] .artwork-card {
+    background: #eee3cd;
+    border-color: #b4a180;
+}
+
+html[data-theme="night"] .artist-note {
+    background: #e8d9b9;
+}
+
+html[data-theme="night"] .sketchbook-edition,
+html[data-theme="night"] .sketchbook-footer {
+    color: #655237;
+}
+
+/* Enlarged artwork preview */
+
+.artwork-lightbox {
+    width: min(1000px, 94vw);
+    max-width: 94vw;
+    max-height: 94vh;
+    padding: 20px;
+    box-sizing: border-box;
+    background: #eee4ce;
+    color: #403a30;
+    border: 1px solid #b8a88a;
+}
+
+.artwork-lightbox::backdrop {
+    background: #12120feb;
+}
+
+.artwork-lightbox-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.artwork-lightbox-title {
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 25px;
+    color: #403a30;
+}
+
+.artwork-lightbox img {
+    display: block;
+    width: 100%;
+    max-height: 72vh;
+    object-fit: contain;
+}
+
+.artwork-lightbox-close {
+    background: transparent;
+    color: #403a30;
+    border: 1px solid #a48a61;
+    font-size: 25px;
+    padding: 5px 15px;
+    cursor: pointer;
+}
+
+/* Responsive layout */
+
+@media (max-width: 900px) {
+
+    .artist-gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 40px 20px;
+    }
+
+    .artwork-card {
+        grid-column: auto;
+    }
+
+    
+}
+
+@media (max-width: 550px) {
+
+    .artist-sketchbook {
+        padding: 25px;
+    }
+
+    .artist-gallery {
+        grid-template-columns: 1fr;
+        gap: 45px;
+    }
+
+    .artwork-card {
+        grid-column: auto;
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .artist-note {
+        padding: 20px;
+    }
+
+    .artist-note p {
+        font-size: 17px;
+    }
+
+    .sketchbook-footer {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .artwork-card {
+        transition: none;
+    }
+
+    .artwork-card:hover,
+    .artwork-card:focus-within {
+        transform: rotate(var(--art-rotation));
+    }
+}
+
+
+/* FINAL ARTWORK LAYOUT */
+
+.artist-gallery {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: start;
+    gap: 45px 30px;
+}
+
+.artist-gallery > .artwork-card {
+    grid-column: auto;
+    grid-row: auto;
+    width: 100%;
+    height: auto;
+    box-sizing: border-box;
+    align-self: start;
+}
+
+.artist-gallery .artwork-image-button {
+    height: auto;
+    aspect-ratio: auto;
+}
+
+.artist-gallery .artwork-image-button img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: auto;
+    object-fit: contain;
+}
+
+.artist-gallery .artwork-image-button img[hidden],
+.artist-gallery .artwork-placeholder[hidden] {
+    display: none !important;
+}
+
+.artwork-fallen {
+    --art-accent: #a65e49;
+    --art-rotation: 2deg;
+}
+
+@media (max-width: 900px) {
+    .artist-gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 550px) {
+    .artist-gallery {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* FINAL NATURAL ARTWORK LAYOUT */
+
+html body #art .artist-gallery {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    grid-auto-flow: row !important;
+    align-items: start !important;
+    gap: 45px 30px !important;
+    columns: auto !important;
+}
+
+html body #art .artist-gallery > figure.artwork-card {
+    grid-area: auto !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    aspect-ratio: auto !important;
+    align-self: start !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+}
+
+html body #art .artwork-card .artwork-image-button {
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    aspect-ratio: auto !important;
+    padding: 0 !important;
+}
+
+html body #art .artwork-card .artwork-image-button img:not([hidden]) {
+    display: block !important;
+    position: static !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    aspect-ratio: auto !important;
+    object-fit: contain !important;
+}
+
+html body #art .artwork-placeholder[hidden],
+html body #art .artwork-image-button img[hidden] {
+    display: none !important;
+}
+
+html body #art .artwork-image-button:has(img:not([hidden])) .artwork-placeholder {
+    display: none !important;
+}
+
+.artwork-fallen {
+    --art-accent: #9b7658;
+    --art-rotation: -2deg;
+}
+
+@media (max-width: 1000px) {
+    html body #art .artist-gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+}
+
+@media (max-width: 600px) {
+    html body #art .artist-gallery {
+        grid-template-columns: 1fr !important;
+    }
+}
+

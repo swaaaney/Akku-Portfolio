@@ -1,0 +1,330 @@
+
+/* ========================================
+   CLASSIFIED — TENET INVERSION PROTOCOL
+   ======================================== */
+
+/* Hidden inscription */
+
+.inversion-secret {
+    margin: 60px auto 15px;
+    text-align: center;
+    font-family: Georgia, serif;
+    color: var(--terracotta);
+}
+
+.inversion-secret > span,
+.inversion-secret > button {
+    font-size: 11px;
+    letter-spacing: 4px;
+    margin: 0 6px;
+}
+
+#inversion-trigger {
+    background: transparent;
+    border: none;
+    color: inherit;
+    font-family: inherit;
+    cursor: pointer;
+    padding: 8px;
+    transition: text-shadow .4s ease;
+}
+
+#inversion-trigger:hover,
+#inversion-trigger:focus-visible {
+    text-shadow: 0 0 12px currentColor;
+}
+
+#inversion-clue {
+    margin-top: 15px;
+    font-size: 13px;
+    font-style: italic;
+    opacity: .75;
+}
+
+/* Inverted website atmosphere */
+
+body.inversion-active > *:not(.inversion-interface) {
+    transition: filter .8s ease;
+}
+
+body.inversion-active .hero-art,
+body.inversion-active .chapter,
+body.inversion-active .site-header,
+body.inversion-active footer {
+    filter: hue-rotate(160deg) saturate(.75);
+}
+
+body.inversion-active .sun,
+body.inversion-active .mountain,
+body.inversion-active .background-star,
+body.inversion-active .golden-particle,
+body.inversion-active .time-particles,
+body.inversion-active .clock-forward,
+body.inversion-active .clock-reverse {
+    animation-direction: reverse !important;
+}
+
+/* Protocol interface */
+
+.inversion-interface {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    width: min(360px, calc(100vw - 40px));
+    max-height: calc(100dvh - 50px);
+    overflow-y: auto;
+    box-sizing: border-box;
+    padding: 25px;
+
+    background: #0a1019f5;
+    color: #d9e6ef;
+    border: 1px solid #658ba8;
+    border-left: 3px solid #b74c4c;
+
+    box-shadow:
+        0 0 35px #0008,
+        0 0 20px #456b9233;
+
+    font-family: monospace;
+    text-align: center;
+    z-index: 99999;
+
+    animation: protocol-appear .6s ease both;
+}
+
+.inversion-interface[hidden] {
+    display: none;
+}
+
+@keyframes protocol-appear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.protocol-header {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #ed9292;
+    margin-bottom: 20px;
+}
+
+.protocol-indicator {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #e56b6b;
+    box-shadow: 0 0 10px #e56b6b;
+    margin-right: 6px;
+}
+
+.protocol-code {
+    color: #9bb7cc;
+    font-size: 10px;
+    letter-spacing: 5px;
+}
+
+.inversion-interface h2 {
+    font-family: monospace;
+    font-size: 23px;
+    letter-spacing: 3px;
+    color: #e4edf5;
+    margin: 15px 0;
+}
+
+/* Forward and inverted clocks */
+
+.protocol-clocks {
+    display: flex;
+    justify-content: center;
+    gap: 35px;
+    margin: 25px 0;
+}
+
+.protocol-clock {
+    position: relative;
+    width: 85px;
+    height: 85px;
+    border: 2px solid currentColor;
+    border-radius: 50%;
+    box-shadow: 0 0 18px currentColor;
+}
+
+.red-clock {
+    color: #c95f5f;
+}
+
+.blue-clock {
+    color: #6bafdc;
+}
+
+.protocol-clock::before {
+    content: "";
+    position: absolute;
+    inset: 7px;
+    border: 1px dashed currentColor;
+    border-radius: 50%;
+    opacity: .5;
+}
+
+.protocol-hand {
+    position: absolute;
+    left: calc(50% - 1px);
+    top: 12%;
+    width: 2px;
+    height: 38%;
+    background: currentColor;
+    transform-origin: bottom center;
+    animation: protocol-rotation 4s linear infinite;
+}
+
+.blue-clock .protocol-hand {
+    animation-direction: reverse;
+}
+
+.clock-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+@keyframes protocol-rotation {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* Countdown */
+
+.protocol-timer {
+    font-family: monospace;
+    font-size: 52px;
+    letter-spacing: 5px;
+    color: #e6eff8;
+    font-variant-numeric: tabular-nums;
+    text-shadow: 0 0 15px #7da7c666;
+}
+
+.protocol-direction {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #9bb7cc;
+}
+
+.protocol-message {
+    margin: 25px 0;
+    padding: 15px 0;
+    border-top: 1px solid #6bafdc44;
+    border-bottom: 1px solid #6bafdc44;
+}
+
+.protocol-message p {
+    font-family: Georgia, serif;
+    font-size: 16px;
+    font-style: italic;
+    line-height: 1.6;
+    color: #d9e6ef;
+}
+
+.protocol-signature {
+    display: block;
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: #9bb7cc;
+}
+
+#exit-inversion {
+    margin-top: 20px;
+    padding: 12px 15px;
+    width: 100%;
+    background: transparent;
+    border: 1px solid #658ba8;
+    color: #d9e6ef;
+    font-family: monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    cursor: pointer;
+}
+
+#exit-inversion:hover {
+    background: #658ba833;
+}
+
+/* Cinematic transition */
+
+.inversion-transition {
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(
+        110deg,
+        #8d3636,
+        #111a28,
+        #39688d
+    );
+    opacity: 0;
+    pointer-events: none;
+    z-index: 99998;
+}
+
+.inversion-transition.is-transitioning {
+    animation: temporal-transition .9s ease both;
+}
+
+@keyframes temporal-transition {
+    0%, 100% { opacity: 0; }
+    40% { opacity: .65; }
+}
+
+@media (max-width: 600px) {
+
+    .inversion-interface {
+        bottom: 15px;
+        right: 15px;
+        width: calc(100vw - 30px);
+        padding: 20px;
+    }
+
+    .inversion-secret > span,
+    .inversion-secret > button {
+        font-size: 9px;
+        letter-spacing: 1px;
+        margin: 0 2px;
+    }
+
+    .protocol-clock {
+        width: 65px;
+        height: 65px;
+    }
+
+    .protocol-timer {
+        font-size: 40px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .protocol-hand,
+    .inversion-interface,
+    .inversion-transition.is-transitioning {
+        animation: none;
+    }
+
+    body.inversion-active .sun,
+    body.inversion-active .mountain,
+    body.inversion-active .background-star,
+    body.inversion-active .golden-particle {
+        animation-play-state: paused;
+    }
+}
+

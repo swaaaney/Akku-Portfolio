@@ -7,8 +7,29 @@
     <meta name="theme-color" content="#e8dfcd">
     <title>The Art of Becoming — Baizakh Akku</title>
     <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="night-theme.css">
     <script src="translations.js" defer></script>
     <script src="script.js" defer></script>
+    <script src="theme.js" defer></script>
+    <link rel="stylesheet" href="constellation.css">
+    <script src="constellation.js" defer></script>
+    <link rel="stylesheet" href="personality.css">
+    <link rel="stylesheet" href="envelope.css">
+    <script src="envelope.js" defer></script>
+    <link rel="stylesheet" href="graduation.css">
+    <script src="graduation.js" defer></script>
+    <link rel="stylesheet" href="inversion.css">
+    <script src="inversion.js" defer></script>
+    <link rel="stylesheet" href="exhibitions.css">
+    <script src="exhibitions.js" defer></script>
+    <link rel="stylesheet" href="sketchbook.css?v=24">
+    <script src="sketchbook.js" defer></script>
+    <script src="navigation.js" defer></script>
+    <link rel="stylesheet" href="spotify.css">
+    <link rel="stylesheet" href="atmosphere.css?v=25">
+    <script src="atmosphere.js" defer></script>
+    <script src="spotify.js"></script>
+    <script src="https://open.spotify.com/embed/iframe-api/v1" async></script>
 </head>
 
 <body>
@@ -25,7 +46,11 @@
         <a href="#education" data-i18n="navEducation">Education</a>
         <a href="#projects" data-i18n="navProjects">Projects</a>
         <a href="#art" data-i18n="navArt">Art</a>
-        <a href="#contact" data-i18n="navContact">Contact</a>
+        <a href="#universe" data-i18n="navMusic">Music</a>
+        <a href="#cinema" data-i18n="navUniverse">Universe</a>
+        <a href="#personality" data-i18n="navPersonality">Little Things</a>
+        <a href="#future-letter" data-i18n="navLetter">Letter</a>
+        
     </nav>
 
     <div class="header-controls">
@@ -34,6 +59,16 @@
             <button type="button" data-lang="ru" lang="ru">РУС</button>
             <button type="button" data-lang="en" lang="en">ENG</button>
         </div>
+
+        
+        <button class="theme-toggle"
+                id="theme-toggle"
+                type="button"
+                aria-label="Switch to night mode"
+                aria-pressed="false">
+            <span class="theme-sun" aria-hidden="true">☀</span>
+            <span class="theme-moon" aria-hidden="true">☾</span>
+        </button>
 
         <button class="menu-toggle"
                 type="button"
@@ -68,7 +103,14 @@
     </div>
 
     <div class="hero-art" aria-hidden="true">
-        <div class="sun"></div>
+        
+        <div class="night-sky" aria-hidden="true">
+            <div class="night-stars"></div>
+            <span class="shooting-star shooting-one"></span>
+            <span class="shooting-star shooting-two"></span>
+            <span class="shooting-star shooting-three"></span>
+        </div>
+<div class="sun"></div>
         <div class="mountain mountain-back"></div>
         <div class="mountain mountain-middle"></div>
         <div class="mountain mountain-front"></div>
@@ -256,6 +298,83 @@
 
 </div>
 
+<div class="graduation-experience" id="graduation-film">
+
+    <div class="graduation-heading">
+        <span class="eyebrow" data-i18n="filmLabel">
+            FROM THE MEMORY ARCHIVE
+        </span>
+
+        <span class="graduation-symbol" aria-hidden="true">✷</span>
+
+        <h3 data-i18n="filmTitle">
+            A moment worth remembering.
+        </h3>
+
+        <p data-i18n="filmIntro">
+            Some memories deserve more than a photograph.
+        </p>
+    </div>
+
+    <div class="golden-film-frame">
+
+        <div class="film-strip" aria-hidden="true"></div>
+
+        <div class="graduation-screen">
+
+            <video id="graduation-video"
+                   controls
+                   playsinline
+                   preload="none"
+                   poster="assets/images/altyn-belgi.webp">
+
+                <source src="assets/videos/graduation.mp4"
+                        type="video/mp4">
+
+                Your browser does not support video playback.
+
+            </video>
+
+            <button type="button"
+                    class="graduation-play"
+                    id="graduation-play"
+                    aria-label="Play graduation video">
+
+                <span class="golden-play-circle">▶</span>
+
+                <span class="play-caption">
+                    PLAY THE MEMORY
+                </span>
+
+            </button>
+
+        </div>
+
+        <div class="film-strip" aria-hidden="true"></div>
+
+        <div class="golden-dust" aria-hidden="true"></div>
+
+    </div>
+
+    <div class="film-caption">
+
+        <span>ARCHIVE NO. 002</span>
+
+        <em data-i18n="filmCaption">
+            The end of one chapter. The beginning of another.
+        </em>
+
+        <span>ALTYN BELGI ✷</span>
+
+    </div>
+
+    <p class="graduation-status"
+       id="graduation-status"
+       role="status"></p>
+
+</div>
+
+
 <h3 class="subject-heading" data-i18n="subjectsTitle">
         Selected academic subjects
     </h3>
@@ -272,6 +391,125 @@
         <span data-i18n="subjectUnity">Unity Game Engine</span>
         <span data-i18n="subjectMath">Mathematics</span>
     </div>
+
+<div class="skills-universe" id="skills">
+
+    <div class="constellation-heading">
+        <span class="eyebrow" data-i18n="skillsLabel">
+            AN ATLAS OF KNOWLEDGE
+        </span>
+
+        <h2 data-i18n="skillsTitle">
+            Connecting the stars.
+        </h2>
+
+        <p data-i18n="skillsIntro">
+            Every new skill is another star in my universe.
+        </p>
+    </div>
+
+    <div class="constellation-map">
+
+        <span class="atlas-number">FIG. 02</span>
+        <span class="atlas-direction">N ✧</span>
+
+        <svg class="constellation-lines"
+             viewBox="0 0 100 100"
+             preserveAspectRatio="none"
+             aria-hidden="true">
+
+            <circle cx="50" cy="50" r="35"
+                    class="orbit-line"/>
+
+            <path d="M50 50 L22 22 L75 18 L50 50
+                     L84 48 L73 79 L50 50
+                     L27 82 L15 51 L50 50
+                     M22 22 L15 51
+                     M75 18 L84 48
+                     M73 79 L27 82"/>
+
+        </svg>
+
+        <button class="skill-star central-star"
+                style="--x:50%; --y:50%"
+                data-skill="systems"
+                aria-pressed="true">
+            <span class="star-symbol">✦</span>
+            <span class="star-name">Information Systems</span>
+        </button>
+
+        <button class="skill-star"
+                style="--x:22%; --y:22%"
+                data-skill="programming"
+                aria-pressed="false">
+            <span class="star-symbol">✧</span>
+            <span class="star-name">Programming</span>
+        </button>
+
+        <button class="skill-star"
+                style="--x:75%; --y:18%"
+                data-skill="web"
+                aria-pressed="false">
+            <span class="star-symbol">✦</span>
+            <span class="star-name">Web Development</span>
+        </button>
+
+        <button class="skill-star"
+                style="--x:84%; --y:48%"
+                data-skill="unity"
+                aria-pressed="false">
+            <span class="star-symbol">✧</span>
+            <span class="star-name">Unity</span>
+        </button>
+
+        <button class="skill-star"
+                style="--x:73%; --y:79%"
+                data-skill="security"
+                aria-pressed="false">
+            <span class="star-symbol">✦</span>
+            <span class="star-name">Cybersecurity</span>
+        </button>
+
+        <button class="skill-star"
+                style="--x:27%; --y:82%"
+                data-skill="database"
+                aria-pressed="false">
+            <span class="star-symbol">✧</span>
+            <span class="star-name">Databases</span>
+        </button>
+
+        <button class="skill-star"
+                style="--x:15%; --y:51%"
+                data-skill="engineering"
+                aria-pressed="false">
+            <span class="star-symbol">✦</span>
+            <span class="star-name">Software Engineering</span>
+        </button>
+
+        <span class="atlas-caption">
+            THE CONSTELLATION OF BECOMING
+        </span>
+
+    </div>
+
+    <div class="skill-information" aria-live="polite">
+        <span class="skill-index" id="skill-index">01 / 07</span>
+        <h3 id="skill-title">Information Systems</h3>
+        <p id="skill-description">
+            Understanding how technology, people and business
+            processes connect.
+        </p>
+        <div id="skill-tags" class="skill-tags">
+            <span>System Design</span>
+            <span>Analysis</span>
+        </div>
+    </div>
+
+    <p class="constellation-hint" data-i18n="skillsHint">
+        ✧ Select a star to explore its story.
+    </p>
+
+</div>
 </section>
 
 <section class="chapter achievement" id="achievements">
@@ -409,84 +647,532 @@
     </div>
 </section>
 
+
 <section class="chapter projects" id="projects">
+
     <div class="chapter-label">
         <span>04</span>
-        <span data-i18n="chapterProjects">WORLDS I HAVE CREATED</span>
+        <span data-i18n="chapterProjects">
+            WORLDS I HAVE CREATED
+        </span>
     </div>
 
-    <h2 data-i18n="projectsTitle">From ideas to reality.</h2>
+    <h2 data-i18n="projectsTitle">
+        From ideas to reality.
+    </h2>
 
-    <div class="project-grid">
-
-        <article class="project-card">
-            <div class="project-cover ponti-cover" aria-hidden="true">
-                <span>● · · · ·</span>
-                <strong>PONTI<br>MAN</strong>
-            </div>
-            <p class="eyebrow">01 / UNITY</p>
-            <h3>Ponti-Man</h3>
-       <span class="project-status" data-i18n="inProgress">
-           Work in progress
-       </span>
-            <p data-i18n="pontiText">
-                A game inspired by the classic Pac-Man.
-            </p>
-        </article>
-
-        <article class="project-card">
-            <div class="project-cover movie-cover" aria-hidden="true">
-                <span>✦</span>
-                <strong>MOVIE<br>PICKER</strong>
-            </div>
-            <p class="eyebrow">02 / WEB</p>
-            <h3>Movie-Picker</h3>
-            <p data-i18n="movieText">
-                A movie discovery website inspired by Kinopoisk.
-            </p>
-        </article>
-
-        <article class="project-card">
-            <div class="project-cover eco-cover" aria-hidden="true">
-                <span>♻</span>
-                <strong>QAYTA<br>ONDE</strong>
-            </div>
-            <p class="eyebrow">03 / WEB</p>
-            <h3>Qayta-Onde</h3>
-            <p data-i18n="ecoText">
-                A website encouraging waste sorting and a cleaner city.
-            </p>
-        </article>
-
-    </div>
-</section>
-
-<section class="chapter art" id="art">
-    <div class="chapter-label">
-        <span>05</span>
-        <span data-i18n="chapterArt">THE SKETCHBOOK</span>
-    </div>
-
-    <h2 data-i18n="artTitle">Worlds through my eyes.</h2>
-
-    <p data-i18n="artText">
-        I enjoy drawing characters from my favorite fictional universes.
-        Art is another way to express my imagination.
+    <p class="exhibition-intro" data-i18n="exhibitionIntro">
+        Three different ideas, three different worlds.
+        A collection of projects where imagination meets technology.
     </p>
 
-    <div class="sketchbook">
-        <div class="sketch-page">
-            <span aria-hidden="true">✎</span>
-            <p data-i18n="artComing">Original artworks coming soon.</p>
-        </div>
-        <div class="sketch-page decorative" aria-hidden="true">
-            <span>✧</span>
-            <em>Imagination.</em>
-        </div>
+    <div class="project-exhibitions">
+
+        <!-- PONTI-MAN -->
+
+        <article class="project-exhibition ponti-exhibition">
+
+            <div class="exhibition-heading">
+
+                <span class="exhibition-number">01 / GAME DEVELOPMENT</span>
+
+                <span class="exhibition-badge" data-i18n="inProgress">
+                    Work in progress
+                </span>
+
+                <h3>Ponti-Man</h3>
+
+                <p class="exhibition-subtitle" data-i18n="pontiSubtitle">
+                    Bringing light back to forgotten worlds.
+                </p>
+
+            </div>
+
+            <div class="exhibition-gallery"
+                 data-gallery="ponti"
+                 data-title="Ponti-Man">
+
+                <div class="exhibition-screen">
+
+                    <img class="gallery-image"
+                         src="assets/images/first.webp"
+                         alt="Ponti-Man gameplay screenshot 1"
+                         loading="lazy">
+
+                    <button class="gallery-expand"
+                            type="button"
+                            aria-label="Enlarge screenshot">
+                        ⤢
+                    </button>
+
+                    <button class="gallery-arrow gallery-prev"
+                            type="button"
+                            aria-label="Previous screenshot">
+                        ‹
+                    </button>
+
+                    <button class="gallery-arrow gallery-next"
+                            type="button"
+                            aria-label="Next screenshot">
+                        ›
+                    </button>
+
+                    <span class="gallery-counter">01 / 06</span>
+
+                </div>
+
+                <div class="gallery-thumbnails"></div>
+
+            </div>
+
+            <div class="exhibition-description">
+
+                <span class="exhibition-decoration"
+                      aria-hidden="true">✷</span>
+
+                <h4 data-i18n="pontiStoryTitle">
+                    A world waiting for its colours.
+                </h4>
+
+                <p data-i18n="pontiText">
+                    Ponti-Man is a Unity game inspired by the classic
+                    Pac-Man, reimagined through atmospheric environments,
+                    exploration and the restoration of colour.
+                </p>
+
+                <p data-i18n="pontiDetails">
+                    The player explores mysterious locations, collects
+                    golden lights and restores colour to forgotten worlds.
+                    The project includes the Forgotten Garden and
+                    Crystal Caves environments.
+                </p>
+
+                <div class="exhibition-tags">
+                    <span>Unity</span>
+                    <span>C#</span>
+                    <span>Game Design</span>
+                    <span>Level Design</span>
+                </div>
+
+            </div>
+
+        </article>
+
+        <!-- MOVIE PICKER -->
+
+        <article class="project-exhibition movie-exhibition">
+
+            <div class="exhibition-heading">
+
+                <span class="exhibition-number">02 / WEB DEVELOPMENT</span>
+
+                <h3>Movie-Picker</h3>
+
+                <p class="exhibition-subtitle" data-i18n="movieSubtitle">
+                    Find your next story.
+                </p>
+
+            </div>
+
+            <div class="exhibition-gallery"
+                 data-gallery="movie"
+                 data-title="Movie-Picker">
+
+                <div class="exhibition-film-strip"
+                     aria-hidden="true"></div>
+
+                <div class="exhibition-screen">
+
+                    <img class="gallery-image"
+                         src="assets/images/movie-picker.webp"
+                         alt="Movie-Picker website screenshot"
+                         loading="lazy">
+
+                    <button class="gallery-expand"
+                            type="button"
+                            aria-label="Enlarge screenshot">
+                        ⤢
+                    </button>
+
+                </div>
+
+                <div class="exhibition-film-strip"
+                     aria-hidden="true"></div>
+
+            </div>
+
+            <div class="exhibition-description">
+
+                <span class="exhibition-decoration"
+                      aria-hidden="true">✦</span>
+
+                <h4 data-i18n="movieStoryTitle">
+                    For the love of cinema.
+                </h4>
+
+                <p data-i18n="movieText">
+                    Movie-Picker is a movie discovery website
+                    inspired by Kinopoisk.
+                </p>
+
+                <p data-i18n="movieDetails">
+                    The project combines my interest in cinema
+                    with web development, exploring how digital
+                    interfaces can help people discover their next story.
+                </p>
+
+                <div class="exhibition-tags">
+                    <span>Web Development</span>
+                    <span>UI Design</span>
+                    <span>Cinema</span>
+                </div>
+
+            </div>
+
+        </article>
+
+        <!-- QAYTA-ONDE -->
+
+        <article class="project-exhibition eco-exhibition">
+
+            <div class="exhibition-heading">
+
+                <span class="exhibition-number">03 / WEB DEVELOPMENT</span>
+
+                <h3>Qayta-Onde</h3>
+
+                <p class="exhibition-subtitle" data-i18n="ecoSubtitle">
+                    Small actions. A cleaner tomorrow.
+                </p>
+
+            </div>
+
+            <div class="exhibition-gallery"
+                 data-gallery="eco"
+                 data-title="Qayta-Onde">
+
+                <div class="exhibition-browser">
+
+                    <span class="browser-dot"></span>
+                    <span class="browser-dot"></span>
+                    <span class="browser-dot"></span>
+
+                    <span class="browser-address">
+                        Qayta-Onde / Project Preview
+                    </span>
+
+                </div>
+
+                <div class="exhibition-screen">
+
+                    <img class="gallery-image"
+                         src="assets/images/qayta-onde-1.webp"
+                         alt="Qayta-Onde website screenshot 1"
+                         loading="lazy">
+
+                    <button class="gallery-expand"
+                            type="button"
+                            aria-label="Enlarge screenshot">
+                        ⤢
+                    </button>
+
+                    <button class="gallery-arrow gallery-prev"
+                            type="button"
+                            aria-label="Previous screenshot">
+                        ‹
+                    </button>
+
+                    <button class="gallery-arrow gallery-next"
+                            type="button"
+                            aria-label="Next screenshot">
+                        ›
+                    </button>
+
+                    <span class="gallery-counter">01 / 08</span>
+
+                </div>
+
+                <div class="gallery-thumbnails"></div>
+
+            </div>
+
+            <div class="exhibition-description">
+
+                <span class="exhibition-decoration"
+                      aria-hidden="true">♻</span>
+
+                <h4 data-i18n="ecoStoryTitle">
+                    Technology with a purpose.
+                </h4>
+
+                <p data-i18n="ecoText">
+                    Qayta-Onde is a website encouraging waste
+                    sorting and a cleaner city.
+                </p>
+
+                <p data-i18n="ecoDetails">
+                    The project explores how digital technology
+                    can promote environmental awareness and
+                    encourage more responsible everyday habits.
+                </p>
+
+                <div class="exhibition-tags">
+                    <span>Web Development</span>
+                    <span>Sustainability</span>
+                    <span>UI Design</span>
+                    <span>Environmental Awareness</span>
+                </div>
+
+            </div>
+
+        </article>
+
     </div>
 
-    <div id="artwork-gallery" class="artwork-gallery"></div>
 </section>
+
+
+
+<section class="chapter art" id="art">
+
+    <div class="chapter-label">
+        <span>05</span>
+        <span data-i18n="chapterArt">BETWEEN THE LINES</span>
+    </div>
+
+    <h2 data-i18n="artTitle">
+        Things I draw, worlds I imagine.
+    </h2>
+
+    <p class="artist-intro" data-i18n="artistIntro">
+        Not everything I create begins with a line of code.
+        Sometimes, it begins with a pencil and an empty page.
+    </p>
+
+    <div class="artist-sketchbook">
+
+        <div class="sketchbook-header">
+
+            <span class="sketchbook-edition">
+                PERSONAL ARCHIVE / VOL. 01
+            </span>
+
+            <span class="sketchbook-star">✧</span>
+
+            <h3>The Sketchbook</h3>
+
+            <p data-i18n="sketchbookIntro">
+                A little collection of characters,
+                stories and moments captured on paper.
+            </p>
+
+            <span class="artist-signature">
+                Drawn by Akku
+            </span>
+
+        </div>
+
+        <div class="artist-gallery" id="artwork-gallery">
+
+            <figure class="artwork-card artwork-mj">
+
+                <span class="artwork-tape"></span>
+
+                <span class="artwork-index">FIG. 01</span>
+
+                <button class="artwork-image-button"
+                        type="button"
+                        data-image="mj-drawing.webp"
+                        data-title="MJ">
+
+                    <span class="artwork-placeholder">
+                        <span>✦</span>
+                        <em>MJ</em>
+                        <small>Artwork coming soon</small>
+                    </span>
+
+                    <img alt="MJ drawing" hidden>
+
+                </button>
+
+                <figcaption>
+                    <h4>MJ</h4>
+                    <p>Character study</p>
+                </figcaption>
+
+            </figure>
+
+            <figure class="artwork-card artwork-girls">
+
+                <span class="artwork-tape"></span>
+
+                <span class="artwork-index">FIG. 02</span>
+
+                <button class="artwork-image-button"
+                        type="button"
+                        data-image="three-girls.webp"
+                        data-title="Three Girls">
+
+                    <span class="artwork-placeholder">
+                        <span>✿</span>
+                        <em>Three Girls</em>
+                        <small>Artwork coming soon</small>
+                    </span>
+
+                    <img alt="Three Girls drawing" hidden>
+
+                </button>
+
+                <figcaption>
+                    <h4>Three Girls</h4>
+                    <p>Character illustration</p>
+                </figcaption>
+
+            </figure>
+
+            <figure class="artwork-card artwork-eren">
+
+                <span class="artwork-tape"></span>
+
+                <span class="artwork-index">FIG. 03</span>
+
+                <button class="artwork-image-button"
+                        type="button"
+                        data-image="eren-mikasa.webp"
+                        data-title="Eren &amp; Mikasa">
+
+                    <span class="artwork-placeholder">
+                        <span>❋</span>
+                        <em>Eren &amp; Mikasa</em>
+                        <small>Artwork coming soon</small>
+                    </span>
+
+                    <img alt="Eren and Mikasa drawing" hidden>
+
+                </button>
+
+                <figcaption>
+                    <h4>Eren &amp; Mikasa</h4>
+                    <p>Attack on Titan</p>
+                </figcaption>
+
+            </figure>
+
+            <figure class="artwork-card artwork-nobara">
+
+                <span class="artwork-tape"></span>
+
+                <span class="artwork-index">FIG. 04</span>
+
+                <button class="artwork-image-button"
+                        type="button"
+                        data-image="nobara-kugisaki.webp"
+                        data-title="Nobara Kugisaki">
+
+                    <span class="artwork-placeholder">
+                        <span>✷</span>
+                        <em>Nobara Kugisaki</em>
+                        <small>Artwork coming soon</small>
+                    </span>
+
+                    <img alt="Nobara Kugisaki drawing" hidden>
+
+                </button>
+
+                <figcaption>
+                    <h4>Nobara Kugisaki</h4>
+                    <p>Jujutsu Kaisen</p>
+                </figcaption>
+
+            </figure>
+
+            <figure class="artwork-card artwork-aki">
+
+                <span class="artwork-tape"></span>
+
+                <span class="artwork-index">FIG. 05</span>
+
+                <button class="artwork-image-button"
+                        type="button"
+                        data-image="aki-hayakawa.webp"
+                        data-title="Aki Hayakawa">
+
+                    <span class="artwork-placeholder">
+                        <span>☾</span>
+                        <em>Aki Hayakawa</em>
+                        <small>Artwork coming soon</small>
+                    </span>
+
+                    <img alt="Aki Hayakawa drawing" hidden>
+
+                </button>
+
+                <figcaption>
+                    <h4>Aki Hayakawa</h4>
+                    <p>Chainsaw Man</p>
+                </figcaption>
+
+            </figure>
+
+<figure class="artwork-card artwork-fallen">
+
+                <span class="artwork-tape"></span>
+
+                <span class="artwork-index">FIG. 06</span>
+
+                <button class="artwork-image-button"
+                        type="button"
+                        data-image="fallen-angel.webp"
+                        data-title="Fallen Angel">
+
+                    <span class="artwork-placeholder">
+                        <span>☾</span>
+                        <em>Fallen Angel</em>
+                        <small>Artwork coming soon</small>
+                    </span>
+
+                    <img alt="Fallen Angel drawing" hidden>
+
+                </button>
+
+                <figcaption>
+                    <h4>Fallen Angel</h4>
+                    <p>Classical art study</p>
+                </figcaption>
+
+            </figure>
+
+        </div>
+
+        <div class="artist-note">
+
+            <span class="artist-note-star">✧</span>
+
+            <span class="artist-note-label">
+                A NOTE FROM THE ARTIST
+            </span>
+
+            <p data-i18n="artistNote">
+                Drawing is my way of slowing down,
+                noticing the little details and spending
+                a little more time in the worlds I love.
+            </p>
+
+            <span class="artist-signature">With love, Akku.</span>
+
+        </div>
+
+        <div class="sketchbook-footer">
+            <span>THE ART OF IMAGINING</span>
+            <span>01 — 06</span>
+            <span>TO BE CONTINUED...</span>
+        </div>
+
+    </div>
+
+</section>
+
+
 
 
 <section class="chapter universe" id="universe">
@@ -496,19 +1182,24 @@
         <span data-i18n="chapterUniverse">MY LITTLE UNIVERSE</span>
     </div>
 
-    <h2 data-i18n="soundtrackTitle">The soundtrack of my life.</h2>
+    <h2 data-i18n="soundtrackTitle">
+        The soundtrack of my life.
+    </h2>
 
     <p class="soundtrack-intro" data-i18n="soundtrackIntro">
         Every chapter has its own soundtrack.
     </p>
 
-    <div class="record-player" id="record-player">
+    <div class="record-player spotify-player" id="record-player">
 
         <div class="turntable">
 
-            <span class="player-edition">AKKU'S COLLECTION / VOL. 01</span>
+            <span class="player-edition">
+                AKKU'S COLLECTION / VOL. 01
+            </span>
 
             <div class="record-stage">
+
                 <div class="music-record" id="music-record">
                     <div class="record-center">
                         <span>AB.</span>
@@ -517,55 +1208,49 @@
                 </div>
 
                 <div class="tonearm" aria-hidden="true"></div>
+
             </div>
 
-            <div class="now-playing">
-                <span class="eyebrow" data-i18n="nowPlaying">NOW PLAYING</span>
-                <h3 id="track-title">CANCELLED!</h3>
-                <p id="track-artist">Taylor Swift</p>
+            <div class="spotify-record-label">
+
+                <span class="eyebrow">SIDE A / 05 TRACKS</span>
+
+                <h3>The Soundtrack of My Life</h3>
+
+                <p>A little collection of songs that feel like home.</p>
+
+                <div class="spotify-record-decoration">
+                    ✧ ─── ♫ ─── ✧
+                </div>
+
+                <a class="spotify-open-link"
+                   href="https://open.spotify.com/playlist/4qmbOQo6H9eUEfd6tsCA8s"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    Open in Spotify ↗
+                </a>
+
             </div>
-
-            <div class="track-progress">
-                <span id="current-time">0:00</span>
-
-                <input type="range" id="music-progress"
-                       min="0" max="100" value="0"
-                       aria-label="Playback position">
-
-                <span id="total-time">0:00</span>
-            </div>
-
-            <div class="player-controls">
-                <button type="button" id="previous-track"
-                        aria-label="Previous track">⏮</button>
-
-                <button type="button" id="play-track"
-                        aria-label="Play">▶</button>
-
-                <button type="button" id="next-track"
-                        aria-label="Next track">⏭</button>
-            </div>
-
-            <div class="volume-control">
-                <span>♪</span>
-                <input type="range" id="music-volume"
-                       min="0" max="1" step="0.01" value="0.6"
-                       aria-label="Volume">
-            </div>
-
-            <p id="music-status" role="status"></p>
-
-            <audio id="portfolio-audio" preload="metadata"></audio>
 
         </div>
 
         <div class="playlist-panel">
 
-            <span class="eyebrow">SIDE A / 05 TRACKS</span>
+            <span class="eyebrow">THE LISTENING ROOM</span>
 
-            <h3 data-i18n="playlistTitle">My personal playlist.</h3>
+            <h3 data-i18n="playlistTitle">
+                My personal playlist.
+            </h3>
 
-            <div class="playlist-tracks" id="playlist-tracks"></div>
+            <div class="spotify-embed-frame">
+
+                <div id="spotify-embed"></div>
+
+            </div>
+
+            <p class="spotify-credit">
+                Music playback is provided by Spotify.
+            </p>
 
             <div class="playlist-note">
                 <span>✦</span>
@@ -574,13 +1259,16 @@
                 </p>
             </div>
 
-            <span class="playlist-signature">With love, Akku.</span>
+            <span class="playlist-signature">
+                With love, Akku.
+            </span>
 
         </div>
 
     </div>
 
 </section>
+
 
 
 
@@ -768,6 +1456,198 @@
 
     </div>
 
+
+<!-- Secret Tenet Inversion Protocol -->
+
+<div class="inversion-secret" id="inversion-secret">
+
+    <span>SATOR</span>
+    <span>AREPO</span>
+
+    <button type="button"
+            id="inversion-trigger"
+            aria-label="Activate inversion protocol">
+        TENET
+    </button>
+
+    <span>OPERA</span>
+    <span>ROTAS</span>
+
+    <p id="inversion-clue">
+        Some things are better understood backwards.
+    </p>
+
+</div>
+
+<div class="inversion-interface"
+     id="inversion-interface"
+     role="region"
+     aria-label="Inversion protocol"
+     hidden>
+
+    <div class="protocol-header">
+        <span class="protocol-indicator"></span>
+        TEMPORAL ANOMALY DETECTED
+    </div>
+
+    <div class="protocol-code">
+        PROTOCOL / 007
+    </div>
+
+    <h2>INVERSION ACTIVE</h2>
+
+    <div class="protocol-clocks">
+
+        <div class="protocol-clock red-clock">
+            <span class="protocol-hand"></span>
+            <span class="clock-center"></span>
+        </div>
+
+        <div class="protocol-clock blue-clock">
+            <span class="protocol-hand"></span>
+            <span class="clock-center"></span>
+        </div>
+
+    </div>
+
+    <div class="protocol-timer" id="protocol-timer">
+        00:15
+    </div>
+
+    <p class="protocol-direction">
+        FORWARD &nbsp; ⇄ &nbsp; INVERTED
+    </p>
+
+    <div class="protocol-message">
+        <p>Time is not always a straight line.</p>
+        <p>Neither is becoming who you are.</p>
+    </div>
+
+    <span class="protocol-signature">
+        A SECRET FROM AKKU'S UNIVERSE
+    </span>
+
+    <button type="button" id="exit-inversion">
+        RETURN TO NORMAL TIME
+    </button>
+
+</div>
+
+<div class="inversion-transition"
+     id="inversion-transition"
+     aria-hidden="true">
+</div>
+</section>
+
+
+<section class="chapter personality" id="personality">
+
+    <div class="chapter-label">
+        <span>06.8</span>
+        <span data-i18n="personalityLabel">THE LITTLE THINGS</span>
+    </div>
+
+    <h2 data-i18n="personalityTitle">
+        Little things that make me, me.
+    </h2>
+
+    <p class="personality-intro" data-i18n="personalityIntro">
+        A collection of thoughts, dreams and pieces of my personality.
+    </p>
+
+    <div class="personality-grid">
+
+        <article class="scrap-card personality-note">
+
+            <span class="paper-tape" aria-hidden="true"></span>
+            <span class="scrap-number">01 / NOTES</span>
+
+            <h3>In between worlds.</h3>
+
+            <p>
+                A little bit of logic.
+                A little bit of imagination.
+                Always curious about what could exist.
+            </p>
+
+            <span class="scrap-doodle" aria-hidden="true">✧</span>
+
+        </article>
+
+        <article class="scrap-card birthday-note">
+
+            <span class="scrap-number">02 / THE BEGINNING</span>
+
+            <span class="birthday-star" aria-hidden="true">✷</span>
+
+            <div class="birthday-date">23</div>
+
+            <h3>July, 2007.</h3>
+
+            <p>The beginning of my story.</p>
+
+        </article>
+
+        <article class="scrap-card imagination-note">
+
+            <span class="paper-tape" aria-hidden="true"></span>
+            <span class="scrap-number">03 / IMAGINATION</span>
+
+            <span class="scrap-doodle" aria-hidden="true">☾</span>
+
+            <h3>What if?</h3>
+
+            <p>
+                Every fictional world begins with a question.
+                Every project begins with an idea.
+            </p>
+
+        </article>
+
+        <article class="scrap-card cinema-ticket">
+
+            <span class="scrap-number">04 / ADMIT ONE</span>
+
+            <h3>A ticket to another universe.</h3>
+
+            <p>
+                Fantasy, dystopia, time travel
+                and stories that make me think.
+            </p>
+
+            <div class="ticket-divider"></div>
+
+            <div class="ticket-barcode" aria-hidden="true"></div>
+
+            <span class="ticket-seat">ROW 07 · SEAT 23</span>
+
+        </article>
+
+        <article class="scrap-card hometown-postcard">
+
+            <span class="postcard-stamp" aria-hidden="true">✦</span>
+
+            <span class="scrap-number">05 / POSTCARD</span>
+
+            <div class="postcard-landscape" aria-hidden="true">
+                <div class="postcard-sun"></div>
+                <div class="postcard-mountains"></div>
+            </div>
+
+            <h3>From Almaty, with love.</h3>
+
+            <p>Kazakhstan · 43° N</p>
+
+        </article>
+
+        
+
+    </div>
+
+    <p class="scrapbook-footer">
+        Not everything about a person can fit into a résumé.
+    </p>
+
 </section>
 
 <section class="chapter contact" id="contact">
@@ -783,22 +1663,126 @@
         my technical and creative skills.
     </p>
 
-    <div class="letter">
-        <span class="stamp" aria-hidden="true">AB.</span>
-        <h3 data-i18n="connect">Let's connect.</h3>
+    
+<div class="future-letter-experience" id="future-letter">
 
-        <a href="https://github.com/swaaaney"
-           target="_blank" rel="noopener noreferrer">
-            GitHub ↗
-        </a>
+    <p class="eyebrow" data-i18n="letterLabel">
+        A LETTER FOR TOMORROW
+    </p>
 
-        <a href="https://www.instagram.com/swaaaney/"
-           target="_blank" rel="noopener noreferrer">
-            Instagram ↗
-        </a>
+    <h3 class="letter-heading" data-i18n="letterHeading">
+        To the person I am becoming.
+    </h3>
 
-        <p>@swaaaney</p>
+    <p class="letter-instruction" data-i18n="letterInstruction">
+        Every story has an unwritten chapter.
+        Open the envelope to discover mine.
+    </p>
+
+    <div class="envelope-scene" id="envelope-scene">
+
+        <span class="envelope-sparkle sparkle-one"
+              aria-hidden="true">✧</span>
+
+        <span class="envelope-sparkle sparkle-two"
+              aria-hidden="true">✦</span>
+
+        <span class="envelope-sparkle sparkle-three"
+              aria-hidden="true">✧</span>
+
+        <div class="envelope-body">
+
+            <div class="envelope-back"></div>
+            <div class="envelope-flap"></div>
+            <div class="envelope-front"></div>
+
+            <span class="envelope-address" aria-hidden="true">
+                To my future self,
+                <br>
+                With love, Akku.
+            </span>
+
+            <button type="button"
+                    class="wax-seal"
+                    id="wax-seal"
+                    aria-label="Open the letter"
+                    aria-expanded="false"
+                    aria-controls="future-letter-paper">
+                AB.
+            </button>
+
+        </div>
+
     </div>
+
+    <article class="future-letter-paper"
+             id="future-letter-paper"
+             hidden>
+
+        <span class="letter-date">ALMATY · 2026</span>
+
+        <h3 data-i18n="letterGreeting">
+            Dear future me,
+        </h3>
+
+        <p data-i18n="letterParagraph1">
+            I hope you are still curious about the world.
+            I hope you still find beauty in little things,
+            get lost in fictional universes and feel excited
+            whenever a new idea comes to life.
+        </p>
+
+        <p data-i18n="letterParagraph2">
+            Right now, I am learning how to turn imagination
+            into something real. Through technology, art,
+            stories and the projects I create, I am slowly
+            discovering the person I want to become.
+        </p>
+
+        <p data-i18n="letterParagraph3">
+            I hope you have become an IT specialist who
+            creates meaningful things without losing
+            the creative part of yourself.
+        </p>
+
+        <p data-i18n="letterParagraph4">
+            And wherever life takes you, remember that
+            you do not have to have everything figured out.
+            There will always be another chapter,
+            another idea and another world to discover.
+        </p>
+
+        <p class="letter-signature">
+            With love,<br>
+            <em>Akku.</em>
+        </p>
+
+        <div class="letter-socials">
+
+            <a href="https://github.com/swaaaney"
+               target="_blank"
+               rel="noopener noreferrer">
+                GitHub ↗
+            </a>
+
+            <a href="https://www.instagram.com/swaaaney/"
+               target="_blank"
+               rel="noopener noreferrer">
+                Instagram ↗
+            </a>
+
+        </div>
+
+        <button type="button"
+                class="fold-letter"
+                id="fold-letter"
+                data-i18n="foldLetter">
+            Fold the letter ↑
+        </button>
+
+    </article>
+
+</div>
 </section>
 
 </main>

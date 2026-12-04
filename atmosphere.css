@@ -1,0 +1,771 @@
+
+/* =====================================
+   THE ART OF BECOMING
+   Global atmospheric background
+===================================== */
+
+html {
+    --atmosphere-gold: rgba(166, 124, 65, .16);
+    --atmosphere-glow: rgba(185, 105, 58, .12);
+}
+
+body {
+    isolation: isolate;
+}
+
+.site-atmosphere {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+
+    background:
+        radial-gradient(
+            ellipse at 0% 20%,
+            rgba(190, 137, 76, .18),
+            transparent 45%
+        ),
+        radial-gradient(
+            ellipse at 100% 75%,
+            rgba(124, 137, 94, .15),
+            transparent 45%
+        ),
+        var(--paper);
+}
+
+/* Fine paper texture */
+
+.site-atmosphere::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    opacity: .12;
+
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.45'/%3E%3C/svg%3E");
+}
+
+/* Decorative astronomical circles */
+
+.atmosphere-orbit {
+    position: absolute;
+    width: 420px;
+    height: 420px;
+    border: 1px solid var(--atmosphere-gold);
+    border-radius: 50%;
+}
+
+.atmosphere-orbit::before,
+.atmosphere-orbit::after {
+    content: "";
+    position: absolute;
+    border: 1px solid var(--atmosphere-gold);
+    border-radius: 50%;
+}
+
+.atmosphere-orbit::before {
+    inset: 25px;
+}
+
+.atmosphere-orbit::after {
+    inset: 55px;
+}
+
+.orbit-left {
+    top: 8%;
+    left: -260px;
+}
+
+.orbit-right {
+    bottom: 5%;
+    right: -260px;
+}
+
+/* Floating decorative stars */
+
+.atmosphere-star {
+    position: absolute;
+    color: #a47d45;
+    font-family: Georgia, serif;
+    opacity: .25;
+    animation: atmosphere-twinkle 6s ease-in-out infinite;
+}
+
+@keyframes atmosphere-twinkle {
+    0%, 100% {
+        opacity: .12;
+    }
+
+    50% {
+        opacity: .55;
+    }
+}
+
+/* Allow the atmosphere to show between content */
+
+body .chapter {
+    background-color: transparent;
+}
+
+/* Decorative chapter separators */
+
+.chapter {
+    position: relative;
+}
+
+.chapter + .chapter::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 10%;
+    width: 80%;
+    height: 1px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--atmosphere-gold),
+        transparent
+    );
+
+    pointer-events: none;
+}
+
+/* =====================================
+   NIGHT MODE
+===================================== */
+
+html[data-theme="night"] {
+    --atmosphere-gold: rgba(218, 185, 119, .22);
+    --atmosphere-glow: rgba(85, 103, 170, .16);
+}
+
+html[data-theme="night"] .site-atmosphere {
+    background:
+        radial-gradient(
+            ellipse at 5% 15%,
+            rgba(61, 80, 132, .35),
+            transparent 45%
+        ),
+        radial-gradient(
+            ellipse at 95% 65%,
+            rgba(81, 55, 113, .22),
+            transparent 45%
+        ),
+        radial-gradient(
+            ellipse at 40% 100%,
+            rgba(36, 76, 105, .25),
+            transparent 50%
+        ),
+        #111a2a;
+}
+
+html[data-theme="night"] .atmosphere-star {
+    color: #e8c58a;
+    text-shadow: 0 0 8px rgba(232, 197, 138, .5);
+}
+
+html[data-theme="night"] .chapter {
+    background-color: transparent;
+}
+
+/* Mobile */
+
+@media (max-width: 768px) {
+    .atmosphere-orbit {
+        width: 280px;
+        height: 280px;
+    }
+
+    .orbit-left {
+        left: -210px;
+    }
+
+    .orbit-right {
+        right: -210px;
+    }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    .atmosphere-star {
+        animation: none;
+        opacity: .25;
+    }
+}
+
+
+/* =====================================
+   DAY MODE — CONTRAST CORRECTIONS
+===================================== */
+
+/* China Memories and Cinematic Universe */
+
+html:not([data-theme="night"]) #achievements,
+html:not([data-theme="night"]) #cinema {
+    color: #263d34;
+}
+
+/* Main headings */
+
+html:not([data-theme="night"]) #achievements h2,
+html:not([data-theme="night"]) #cinema > h2 {
+    color: #263d34 !important;
+}
+
+/* Chapter labels */
+
+html:not([data-theme="night"]) #achievements .chapter-label,
+html:not([data-theme="night"]) #cinema .chapter-label {
+    color: #263d34 !important;
+}
+
+html:not([data-theme="night"]) #achievements .chapter-label span,
+html:not([data-theme="night"]) #cinema .chapter-label span {
+    color: #263d34 !important;
+}
+
+html:not([data-theme="night"]) #achievements .chapter-label span:first-child,
+html:not([data-theme="night"]) #cinema .chapter-label span:first-child {
+    color: #b85d36 !important;
+}
+
+/* China section descriptions */
+
+html:not([data-theme="night"]) #achievements p,
+html:not([data-theme="night"]) #achievements h3,
+html:not([data-theme="night"]) #achievements a {
+    color: #263d34 !important;
+}
+
+html:not([data-theme="night"]) #achievements .eyebrow {
+    color: #98613c !important;
+}
+
+/* Cinema introduction */
+
+html:not([data-theme="night"]) #cinema > p {
+    color: #35483d !important;
+}
+
+/* Movie titles */
+
+html:not([data-theme="night"]) #cinema .cinematic-card h3,
+html:not([data-theme="night"]) #cinema .cinematic-card h4 {
+    color: #263d34 !important;
+}
+
+html:not([data-theme="night"]) #cinema .cinematic-card .eyebrow,
+html:not([data-theme="night"]) #cinema .cinematic-card small {
+    color: #795b36 !important;
+}
+
+/* Preserve the dark TENET exhibition */
+
+html:not([data-theme="night"]) #cinema .tenet-feature {
+    color: #f5efe3;
+}
+
+/* Prevent awkward Russian and Kazakh word breaks */
+
+html[lang="ru"] #achievements h2,
+html[lang="kk"] #achievements h2,
+html[lang="ru"] #cinema h2,
+html[lang="kk"] #cinema h2 {
+    hyphens: none;
+    word-break: normal;
+    overflow-wrap: normal;
+}
+
+
+/* =====================================
+   CINEMA GALLERY — DAY MODE CONTRAST
+===================================== */
+
+html:not([data-theme="night"]) #cinema .cinematic-grid {
+    color: #263d34 !important;
+}
+
+html:not([data-theme="night"]) #cinema .cinematic-grid .cinematic-card,
+html:not([data-theme="night"]) #cinema .cinematic-grid figcaption,
+html:not([data-theme="night"]) #cinema .cinematic-grid h2,
+html:not([data-theme="night"]) #cinema .cinematic-grid h3,
+html:not([data-theme="night"]) #cinema .cinematic-grid h4,
+html:not([data-theme="night"]) #cinema .cinematic-grid p,
+html:not([data-theme="night"]) #cinema .cinematic-grid span,
+html:not([data-theme="night"]) #cinema .cinematic-grid small,
+html:not([data-theme="night"]) #cinema .cinematic-grid a {
+    color: #263d34 !important;
+}
+
+/* Collection numbers and small labels */
+
+html:not([data-theme="night"]) #cinema .cinematic-grid small,
+html:not([data-theme="night"]) #cinema .cinematic-grid .eyebrow,
+html:not([data-theme="night"]) #cinema .cinematic-grid [class*="number"],
+html:not([data-theme="night"]) #cinema .cinematic-grid [class*="index"] {
+    color: #795b36 !important;
+    opacity: 1 !important;
+}
+
+
+/* =====================================
+   NIGHT MODE — CINEMA CONTRAST
+===================================== */
+
+html[data-theme="night"] #cinema .cinematic-grid,
+html[data-theme="night"] #cinema .cinematic-grid .cinematic-card,
+html[data-theme="night"] #cinema .cinematic-grid figcaption,
+html[data-theme="night"] #cinema .cinematic-grid h2,
+html[data-theme="night"] #cinema .cinematic-grid h3,
+html[data-theme="night"] #cinema .cinematic-grid h4,
+html[data-theme="night"] #cinema .cinematic-grid p,
+html[data-theme="night"] #cinema .cinematic-grid span,
+html[data-theme="night"] #cinema .cinematic-grid a {
+    color: #f5efe3 !important;
+}
+
+html[data-theme="night"] #cinema .cinematic-grid small,
+html[data-theme="night"] #cinema .cinematic-grid .eyebrow {
+    color: #d9b980 !important;
+    opacity: 1 !important;
+}
+
+
+/* =====================================
+   IMPROVED NAVIGATION TYPOGRAPHY
+===================================== */
+
+.site-header .navigation {
+    gap: clamp(12px, 1.4vw, 24px);
+}
+
+.site-header .navigation a {
+    font-size: 15px !important;
+    font-weight: 500;
+    letter-spacing: .1px;
+    transition: color .3s ease;
+}
+
+/* Active chapter */
+
+.site-header .navigation a.active-chapter {
+    font-weight: 600;
+}
+
+/* Russian and Kazakh navigation */
+
+html[lang="ru"] .site-header .navigation a,
+html[lang="kk"] .site-header .navigation a {
+    font-size: 14px !important;
+}
+
+/* Medium screens */
+
+@media (min-width: 901px) and (max-width: 1250px) {
+
+    .site-header .navigation {
+        gap: 12px;
+    }
+
+    .site-header .navigation a {
+        font-size: 13px !important;
+    }
+}
+
+/* Mobile navigation */
+
+@media (max-width: 900px) {
+
+    .site-header .navigation a {
+        font-size: 16px !important;
+        padding: 8px 0;
+    }
+}
+
+
+/* =====================================
+   CHINA TRAVEL ALBUM — THEME CORRECTION
+===================================== */
+
+/* DAY MODE */
+
+html:not([data-theme="night"]) #china-album {
+    background: transparent !important;
+    color: #263d34 !important;
+}
+
+html:not([data-theme="night"]) #china-album .album-heading h2 {
+    color: #263d34 !important;
+    opacity: 1 !important;
+}
+
+html:not([data-theme="night"]) #china-album .album-heading p {
+    color: #35483d !important;
+    opacity: 1 !important;
+}
+
+html:not([data-theme="night"]) #china-album .album-heading .eyebrow {
+    color: #98613c !important;
+    opacity: 1 !important;
+}
+
+/* NIGHT MODE */
+
+html[data-theme="night"] #china-album {
+    background: transparent !important;
+    color: #f5efe3 !important;
+}
+
+html[data-theme="night"] #china-album .album-heading h2 {
+    color: #f5efe3 !important;
+    opacity: 1 !important;
+}
+
+html[data-theme="night"] #china-album .album-heading p {
+    color: #e4d5b5 !important;
+    opacity: 1 !important;
+}
+
+html[data-theme="night"] #china-album .album-heading .eyebrow {
+    color: #d9b980 !important;
+    opacity: 1 !important;
+}
+
+
+/* =====================================
+   RESPONSIVE MOBILE NAVIGATION
+===================================== */
+
+@media (max-width: 900px) {
+
+    .site-header {
+        padding: 12px 5%;
+        min-height: 64px;
+        box-sizing: border-box;
+        gap: 8px;
+    }
+
+    .site-header .logo {
+        font-size: 30px;
+        flex-shrink: 0;
+    }
+
+    .site-header .header-controls {
+        gap: 7px;
+    }
+
+    /* Hide navigation by default */
+
+    .site-header .navigation:not(.open) {
+        display: none !important;
+    }
+
+    /* Compact dropdown menu */
+
+    .site-header .navigation.open {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px !important;
+
+        position: absolute;
+        top: calc(100% + 10px);
+        left: 12px;
+        right: 12px;
+
+        padding: 16px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+
+        background: var(--paper);
+        box-shadow: 0 15px 40px #0003;
+
+        max-height: 70vh;
+        overflow-y: auto;
+        box-sizing: border-box;
+
+        animation: mobile-menu-appear .25s ease both;
+    }
+
+    /* Individual navigation buttons */
+
+    .site-header .navigation.open a {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        min-height: 48px;
+        padding: 8px 6px;
+        box-sizing: border-box;
+
+        border: 1px solid var(--line);
+        border-radius: 6px;
+
+        font-size: 13px !important;
+        text-align: center;
+        white-space: normal;
+        overflow-wrap: anywhere;
+
+        background: var(--cream);
+        color: var(--forest);
+    }
+
+    .site-header .navigation.open a::after {
+        display: none;
+    }
+
+    .site-header .navigation.open a.active-chapter {
+        border-color: var(--terracotta);
+        color: var(--terracotta);
+    }
+
+    /* Hamburger button */
+
+    .site-header .menu-toggle {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        width: 32px;
+        height: 36px;
+        padding: 0;
+        font-size: 21px;
+        cursor: pointer;
+    }
+
+    /* Night mode */
+
+    html[data-theme="night"] .site-header .navigation.open {
+        background: #141d2d;
+        border-color: #d9ae7355;
+    }
+
+    html[data-theme="night"] .site-header .navigation.open a {
+        background: #202c3e;
+        color: #eee5d5;
+        border-color: #d9ae7333;
+    }
+
+    html[data-theme="night"] .site-header .navigation.open a.active-chapter {
+        color: #e4c17f;
+        border-color: #e4c17f;
+        background: #d9ae7315;
+    }
+
+    /* Mobile chapter positioning */
+
+    #about,
+    #education,
+    #projects,
+    #art,
+    #universe,
+    #cinema,
+    #personality,
+    #future-letter {
+        scroll-margin-top: 85px;
+    }
+}
+
+@keyframes mobile-menu-appear {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 400px) {
+
+    .site-header .languages {
+        gap: 1px;
+    }
+
+    .site-header .languages button {
+        font-size: 10px;
+        padding: 5px 3px;
+    }
+
+    .site-header .header-controls {
+        gap: 5px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .site-header .navigation.open {
+        animation: none;
+    }
+}
+
+
+/* =====================================
+   RESPONSIVE MOBILE NAVIGATION
+===================================== */
+
+@media (max-width: 900px) {
+
+    .site-header {
+        padding: 12px 5%;
+        min-height: 64px;
+        box-sizing: border-box;
+        gap: 8px;
+    }
+
+    .site-header .logo {
+        font-size: 30px;
+        flex-shrink: 0;
+    }
+
+    .site-header .header-controls {
+        gap: 7px;
+    }
+
+    /* Hide navigation by default */
+
+    .site-header .navigation:not(.open) {
+        display: none !important;
+    }
+
+    /* Compact dropdown menu */
+
+    .site-header .navigation.open {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px !important;
+
+        position: absolute;
+        top: calc(100% + 10px);
+        left: 12px;
+        right: 12px;
+
+        padding: 16px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+
+        background: var(--paper);
+        box-shadow: 0 15px 40px #0003;
+
+        max-height: 70vh;
+        overflow-y: auto;
+        box-sizing: border-box;
+
+        animation: mobile-menu-appear .25s ease both;
+    }
+
+    /* Individual navigation buttons */
+
+    .site-header .navigation.open a {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        min-height: 48px;
+        padding: 8px 6px;
+        box-sizing: border-box;
+
+        border: 1px solid var(--line);
+        border-radius: 6px;
+
+        font-size: 13px !important;
+        text-align: center;
+        white-space: normal;
+        overflow-wrap: anywhere;
+
+        background: var(--cream);
+        color: var(--forest);
+    }
+
+    .site-header .navigation.open a::after {
+        display: none;
+    }
+
+    .site-header .navigation.open a.active-chapter {
+        border-color: var(--terracotta);
+        color: var(--terracotta);
+    }
+
+    /* Hamburger button */
+
+    .site-header .menu-toggle {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        width: 32px;
+        height: 36px;
+        padding: 0;
+        font-size: 21px;
+        cursor: pointer;
+    }
+
+    /* Night mode */
+
+    html[data-theme="night"] .site-header .navigation.open {
+        background: #141d2d;
+        border-color: #d9ae7355;
+    }
+
+    html[data-theme="night"] .site-header .navigation.open a {
+        background: #202c3e;
+        color: #eee5d5;
+        border-color: #d9ae7333;
+    }
+
+    html[data-theme="night"] .site-header .navigation.open a.active-chapter {
+        color: #e4c17f;
+        border-color: #e4c17f;
+        background: #d9ae7315;
+    }
+
+    /* Mobile chapter positioning */
+
+    #about,
+    #education,
+    #projects,
+    #art,
+    #universe,
+    #cinema,
+    #personality,
+    #future-letter {
+        scroll-margin-top: 85px;
+    }
+}
+
+@keyframes mobile-menu-appear {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 400px) {
+
+    .site-header .languages {
+        gap: 1px;
+    }
+
+    .site-header .languages button {
+        font-size: 10px;
+        padding: 5px 3px;
+    }
+
+    .site-header .header-controls {
+        gap: 5px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .site-header .navigation.open {
+        animation: none;
+    }
+}
+

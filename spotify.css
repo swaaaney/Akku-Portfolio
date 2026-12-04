@@ -1,0 +1,206 @@
+
+/* ==================================
+   THE LISTENING ROOM
+================================== */
+
+.spotify-player {
+    align-items: stretch;
+}
+
+.spotify-player .turntable {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.spotify-record-label {
+    text-align: center;
+    padding: 25px 15px;
+}
+
+.spotify-record-label h3 {
+    font-family: Georgia, serif;
+    font-weight: normal;
+    font-size: clamp(24px, 3vw, 36px);
+    line-height: 1.2;
+    margin: 15px 0;
+}
+
+.spotify-record-label p {
+    font-family: Georgia, serif;
+    font-style: italic;
+    line-height: 1.7;
+    opacity: .85;
+}
+
+.spotify-record-decoration {
+    margin: 22px 0;
+    color: #c7a46c;
+    letter-spacing: 5px;
+}
+
+.spotify-open-link {
+    display: inline-block;
+    padding: 12px 22px;
+    border: 1px solid currentColor;
+    border-radius: 3px;
+    color: inherit;
+    text-decoration: none;
+    font-size: 12px;
+    letter-spacing: 1px;
+    transition: transform .3s ease,
+                background .3s ease;
+}
+
+.spotify-open-link:hover {
+    transform: translateY(-3px);
+    background: rgba(190, 160, 110, .15);
+}
+
+.spotify-embed-frame {
+    padding: 8px;
+    margin: 24px 0 12px;
+    background: #171b18;
+    border: 1px solid #a78b58;
+    border-radius: 15px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, .18);
+}
+
+.spotify-embed-frame iframe {
+    display: block;
+    width: 100%;
+    border: 0;
+    border-radius: 12px;
+}
+
+.spotify-credit {
+    font-size: 11px;
+    line-height: 1.5;
+    opacity: .75;
+    text-align: center;
+}
+
+/* Decorative vinyl animation */
+
+.spotify-player .music-record {
+    animation: decorative-vinyl-spin 25s linear infinite;
+    animation-play-state: paused;
+}
+
+.spotify-player .record-stage:hover .music-record {
+    animation-play-state: running;
+}
+
+@keyframes decorative-vinyl-spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Night mode */
+
+html[data-theme="night"] .spotify-embed-frame {
+    background: #0c1420;
+    border-color: #b89a65;
+    box-shadow: 0 0 30px rgba(184, 154, 101, .1);
+}
+
+html[data-theme="night"] .spotify-record-decoration {
+    color: #e4c17f;
+}
+
+/* Mobile layout */
+
+@media (max-width: 768px) {
+
+    .spotify-player {
+        grid-template-columns: 1fr;
+    }
+
+    .spotify-embed-frame {
+        padding: 5px;
+    }
+
+    .spotify-record-label h3 {
+        font-size: 26px;
+    }
+
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .spotify-player .music-record {
+        animation: none;
+    }
+
+}
+
+
+/* =====================================
+   PLAYBACK-SYNCHRONIZED VINYL
+===================================== */
+
+.spotify-player #music-record {
+    animation: decorative-vinyl-spin 4s linear infinite;
+    animation-play-state: paused !important;
+}
+
+/* Hover no longer activates playback animation */
+
+.spotify-player .record-stage:hover #music-record {
+    animation-play-state: paused !important;
+}
+
+/* Rotate only while Spotify is playing */
+
+.spotify-player #music-record.spotify-playing,
+.spotify-player .record-stage:hover #music-record.spotify-playing {
+    animation-play-state: running !important;
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    .spotify-player #music-record {
+        animation: none !important;
+    }
+}
+
+
+/* =====================================
+   SPOTIFY — AUTOMATIC TONEARM
+===================================== */
+
+#universe .tonearm {
+    z-index: 10;
+    transform-origin: 50% 18px;
+    transform: rotate(-8deg);
+    transition: transform 1.2s cubic-bezier(.4, 0, .2, 1);
+}
+
+/* Resting position */
+
+#universe .record-stage:hover .tonearm {
+    transform: rotate(-8deg);
+}
+
+/* Move the needle onto the vinyl during playback */
+
+#universe .record-stage:has(#music-record.spotify-playing) .tonearm {
+    transform: rotate(25deg) !important;
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    #universe .tonearm {
+        transition: none;
+    }
+}
+

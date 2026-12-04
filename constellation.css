@@ -1,0 +1,268 @@
+
+/* ========================================
+   THE CONSTELLATION OF BECOMING
+   ======================================== */
+
+.skills-universe {
+    margin-top: 100px;
+}
+
+.constellation-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.constellation-heading h2 {
+    margin: 15px 0;
+}
+
+.constellation-map {
+    position: relative;
+    isolation: isolate;
+    min-height: 540px;
+    overflow: hidden;
+    border: 1px solid #b6a483;
+    color: #59452c;
+    background:
+        radial-gradient(
+            ellipse at center,
+            #f6eedc,
+            #dfcfaf
+        );
+}
+
+.constellation-map::before {
+    content: "";
+    position: absolute;
+    inset: 15px;
+    border: 1px solid currentColor;
+    opacity: .2;
+    pointer-events: none;
+}
+
+.constellation-lines {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.constellation-lines path {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: .18;
+    opacity: .35;
+    stroke-dasharray: 1.2 .6;
+}
+
+.orbit-line {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: .1;
+    opacity: .25;
+}
+
+.skill-star {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    transform: translate(-50%, -50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: max-content;
+    max-width: 125px;
+    padding: 5px;
+    border: none;
+    background: transparent;
+    color: inherit;
+    z-index: 3;
+}
+
+.star-symbol {
+    display: block;
+    font-size: 48px;
+    line-height: 1;
+    color: #9c642d;
+    transition:
+        transform .4s ease,
+        text-shadow .4s ease;
+}
+
+.star-name {
+    font-family: Georgia, serif;
+    font-size: 15px;
+    line-height: 1.2;
+    margin-top: 10px;
+    text-align: center;
+}
+
+.central-star .star-symbol {
+    font-size: 78px;
+}
+
+.skill-star:hover .star-symbol,
+.skill-star:focus-visible .star-symbol,
+.skill-star[aria-pressed="true"] .star-symbol {
+    transform: scale(1.25);
+    text-shadow:
+        0 0 15px #e9b64c,
+        0 0 35px #d6a849;
+}
+
+.skill-star[aria-pressed="true"] .star-name {
+    font-weight: bold;
+}
+
+.atlas-number,
+.atlas-direction,
+.atlas-caption {
+    position: absolute;
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+.atlas-number {
+    top: 30px;
+    left: 30px;
+}
+
+.atlas-direction {
+    top: 30px;
+    right: 30px;
+}
+
+.atlas-caption {
+    bottom: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    width: 80%;
+}
+
+.background-star {
+    position: absolute;
+    border-radius: 50%;
+    background: currentColor;
+    opacity: .35;
+    pointer-events: none;
+    animation: constellation-twinkle
+        4s ease-in-out infinite alternate;
+}
+
+@keyframes constellation-twinkle {
+    from { opacity: .15; }
+    to { opacity: .65; }
+}
+
+.skill-information {
+    min-height: 240px;
+    padding: 35px;
+    border: 1px solid var(--line);
+    border-top: none;
+    text-align: center;
+    background: var(--paper);
+}
+
+.skill-information h3 {
+    margin: 10px 0;
+    font-family: Georgia, serif;
+    font-size: 35px;
+}
+
+.skill-index {
+    color: var(--terracotta);
+    letter-spacing: 3px;
+    font-size: 12px;
+}
+
+.skill-tags {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.skill-tags span {
+    border: 1px solid var(--line);
+    padding: 6px 15px;
+    font-size: 12px;
+    border-radius: 30px;
+}
+
+.constellation-hint {
+    text-align: center;
+    font-family: Georgia, serif;
+    font-style: italic;
+    margin-top: 25px;
+}
+
+/* Midnight constellation */
+
+html[data-theme="night"] .constellation-map,
+body[data-theme="night"] .constellation-map,
+html.night-mode .constellation-map,
+body.night-mode .constellation-map,
+body.night-theme .constellation-map,
+html.night-theme .constellation-map {
+    background: radial-gradient(
+        ellipse at center,
+        #263955,
+        #0b1222
+    );
+    color: #e9d7ae;
+    border-color: #9c8555;
+}
+
+html[data-theme="night"] .star-symbol,
+body[data-theme="night"] .star-symbol,
+html.night-mode .star-symbol,
+body.night-mode .star-symbol,
+body.night-theme .star-symbol,
+html.night-theme .star-symbol {
+    color: #f5d89a;
+    text-shadow: 0 0 18px #e7bd6466;
+}
+
+@media (max-width: 600px) {
+    .constellation-map {
+        min-height: 470px;
+    }
+
+    .star-symbol {
+        font-size: 30px;
+    }
+
+    .central-star .star-symbol {
+        font-size: 48px;
+    }
+
+    .star-name {
+        font-size: 11px;
+    }
+
+    .skill-star {
+        max-width: 82px;
+    }
+
+    .skill-information {
+        padding: 25px 15px;
+    }
+
+    .skill-information h3 {
+        font-size: 26px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .background-star {
+        animation: none;
+    }
+
+    .star-symbol {
+        transition: none;
+    }
+}
+

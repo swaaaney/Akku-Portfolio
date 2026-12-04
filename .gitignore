@@ -5,3 +5,10 @@ node_modules/
 .vscode/
 private/
 *.log
+
+# Private local music files
+assets/audio/
+
+# Local backup files
+*.backup
+.DS_Store

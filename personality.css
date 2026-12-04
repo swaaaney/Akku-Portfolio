@@ -1,0 +1,296 @@
+
+/* PERSONALITY SCRAPBOOK */
+
+.personality-intro {
+    max-width: 650px;
+}
+
+.personality-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 40px;
+    padding: 35px 10px;
+    margin-top: 30px;
+}
+
+.scrap-card {
+    position: relative;
+    min-height: 300px;
+    padding: 30px;
+    color: #302b25;
+    background: #f3e9d5;
+    box-shadow: 5px 10px 20px #0002;
+    border: 1px solid #a58d6840;
+    transform: rotate(var(--rotation, 0deg));
+    transition:
+        transform .4s ease,
+        box-shadow .4s ease;
+}
+
+.scrap-card:hover,
+.scrap-card:focus-within {
+    transform: rotate(0deg) translateY(-8px);
+    box-shadow: 5px 15px 30px #0003;
+    z-index: 5;
+}
+
+.scrap-card h3 {
+    font-family: Georgia, serif;
+    font-size: clamp(24px, 3vw, 34px);
+    line-height: 1.15;
+    color: inherit;
+    margin: 25px 0 15px;
+}
+
+.scrap-card p {
+    color: inherit;
+    font-size: 15px;
+}
+
+.scrap-number {
+    display: block;
+    color: inherit;
+    opacity: .75;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.paper-tape {
+    position: absolute;
+    width: 100px;
+    height: 30px;
+    background: #c8b78b99;
+    top: -14px;
+    left: calc(50% - 50px);
+    transform: rotate(-6deg);
+    pointer-events: none;
+}
+
+.personality-note {
+    --rotation: -3deg;
+    background: #f3e9d5;
+}
+
+.birthday-note {
+    --rotation: 2deg;
+    background: #d6b28e;
+    text-align: center;
+}
+
+.birthday-date {
+    font-family: Georgia, serif;
+    font-size: 100px;
+    line-height: 1;
+    color: #75432d;
+}
+
+.birthday-note h3 {
+    margin-top: 5px;
+}
+
+.birthday-star {
+    display: block;
+    color: #75432d;
+    font-size: 35px;
+    margin-top: 12px;
+}
+
+.imagination-note {
+    --rotation: -2deg;
+    background: #344b42;
+    color: #f5ead3;
+}
+
+.scrap-doodle {
+    display: block;
+    font-size: 55px;
+    line-height: 1;
+    margin-top: 20px;
+    opacity: .8;
+}
+
+.imagination-note .scrap-doodle {
+    color: #e3c98e;
+}
+
+.cinema-ticket {
+    --rotation: 2deg;
+    background: #c58c72;
+    color: #38251e;
+}
+
+.ticket-divider {
+    border-top: 2px dashed #38251e66;
+    margin: 25px 0 15px;
+}
+
+.ticket-barcode {
+    width: 85%;
+    height: 35px;
+    background: repeating-linear-gradient(
+        90deg,
+        #38251e 0 2px,
+        transparent 2px 5px,
+        #38251e 5px 9px,
+        transparent 9px 12px,
+        #38251e 12px 13px,
+        transparent 13px 17px
+    );
+}
+
+.ticket-seat {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 3px;
+    margin-top: 10px;
+}
+
+.hometown-postcard {
+    --rotation: -3deg;
+    background: #e5dfc6;
+}
+
+.postcard-stamp {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    border: 2px dotted #897a57;
+    padding: 5px 12px;
+    color: #897a57;
+    font-size: 24px;
+}
+
+.postcard-landscape {
+    height: 130px;
+    margin-top: 25px;
+    position: relative;
+    overflow: hidden;
+    background: #ded3b7;
+}
+
+.postcard-sun {
+    position: absolute;
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    background: #b96b46;
+    top: 15px;
+    left: 55%;
+}
+
+.postcard-mountains {
+    position: absolute;
+    inset: 0;
+    background: #526b5b;
+    clip-path: polygon(
+        0 100%, 0 70%, 20% 35%,
+        35% 65%, 60% 15%, 80% 55%,
+        90% 35%, 100% 65%, 100% 100%
+    );
+}
+
+.future-note {
+    --rotation: 2deg;
+    background: #eee4cf;
+}
+
+.scrap-reveal {
+    background: transparent;
+    color: #85442b;
+    border: 0;
+    border-bottom: 1px solid currentColor;
+    padding: 5px 0;
+    font-family: Georgia, serif;
+    font-style: italic;
+}
+
+.secret-message {
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px dashed #a58d68;
+    font-family: Georgia, serif;
+    font-style: italic;
+    color: #75432d;
+}
+
+.scrapbook-footer {
+    text-align: center;
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 20px;
+    margin-top: 40px;
+    color: var(--terracotta);
+}
+
+/* Preserve readable paper colours in night mode */
+
+.personality .scrap-card h3,
+.personality .scrap-card p,
+.personality .scrap-card .scrap-number {
+    color: inherit;
+}
+
+@media (max-width: 1000px) {
+    .personality-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .personality-grid {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .scrap-card {
+        min-height: 260px;
+        padding: 25px;
+        --rotation: 0deg;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .scrap-card {
+        transition: none;
+    }
+
+    .scrap-card:hover,
+    .scrap-card:focus-within {
+        transform: none;
+    }
+}
+
+
+/* Five-card scrapbook composition */
+
+@media (min-width: 1001px) {
+
+    .personality-grid {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+
+    .personality-grid > .scrap-card {
+        grid-column: span 2;
+    }
+
+    .personality-grid > .scrap-card:nth-child(4) {
+        grid-column: 2 / span 2;
+    }
+
+    .personality-grid > .scrap-card:nth-child(5) {
+        grid-column: 4 / span 2;
+    }
+
+}
+
+@media (min-width: 601px) and (max-width: 1000px) {
+
+    .personality-grid > .scrap-card:last-child {
+        grid-column: 1 / -1;
+        width: calc((100% - 40px) / 2);
+        justify-self: center;
+        box-sizing: border-box;
+    }
+
+}
+

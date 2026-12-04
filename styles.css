@@ -2645,3 +2645,453 @@ footer p {
     }
 }
 
+
+/* ========================================
+   MEMORY CARDS — THEME CONTRAST FIX
+   ======================================== */
+
+/* Altyn Belgi — preserve the golden paper */
+
+.golden-memory {
+    color: #49371f;
+    background: linear-gradient(
+        135deg,
+        #f5efe3,
+        #d9c49a
+    );
+    transition: box-shadow .5s ease;
+}
+
+.golden-memory h3 {
+    color: #49371f;
+}
+
+.golden-memory p {
+    color: #59472e;
+}
+
+.golden-memory .eyebrow {
+    color: #785a2b;
+}
+
+.golden-memory .gold-medal {
+    color: #a47b27;
+    filter: drop-shadow(0 0 8px #d4af3755);
+}
+
+.golden-memory:hover {
+    box-shadow: 0 0 35px #d4af3733;
+}
+
+/* Aquarium — pearl text and ocean colours */
+
+.aquarium-memory {
+    background: linear-gradient(
+        135deg,
+        #203b49,
+        #142d3b
+    );
+    color: #f1f5f4;
+}
+
+.aquarium-memory h3 {
+    color: #f1f5f4;
+}
+
+.aquarium-memory p {
+    color: #d3e5e9;
+}
+
+.aquarium-memory .eyebrow {
+    color: #a5d6df;
+}
+
+.aquarium-memory .ocean-decoration {
+    color: #a5d6df;
+    text-shadow: 0 0 15px #a5d6df66;
+}
+
+/* Sisters — handwritten quote */
+
+.sisters-note em {
+    color: var(--terracotta);
+}
+
+
+/* ========================================
+   COMPLETE PORTFOLIO NAVIGATION
+   ======================================== */
+
+.site-header .navigation {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(10px, 1.2vw, 22px);
+}
+
+.site-header .navigation a {
+    position: relative;
+    white-space: nowrap;
+    font-size: 12px;
+    padding: 8px 0;
+    transition: color .3s ease;
+}
+
+.site-header .navigation a::after {
+    content: "";
+    position: absolute;
+    bottom: 2px;
+    left: 50%;
+    width: 0;
+    height: 1px;
+    background: var(--terracotta);
+    transform: translateX(-50%);
+    transition: width .3s ease;
+}
+
+.site-header .navigation a:hover {
+    color: var(--terracotta);
+}
+
+.site-header .navigation a:hover::after,
+.site-header .navigation a:focus-visible::after {
+    width: 100%;
+}
+
+/* Smooth navigation between chapters */
+
+html {
+    scroll-behavior: smooth;
+}
+
+#about,
+#education,
+#projects,
+#art,
+#universe,
+#cinema,
+#personality,
+#future-letter,
+#contact {
+    scroll-margin-top: 140px;
+}
+
+/* Compact desktop navigation */
+
+@media (min-width: 901px) and (max-width: 1250px) {
+
+    .site-header .navigation {
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .site-header .navigation a {
+        font-size: 11px;
+    }
+}
+
+/* Preserve mobile menu behaviour */
+
+@media (max-width: 900px) {
+
+    .site-header .navigation {
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .site-header .navigation a {
+        font-size: 15px;
+        padding: 8px 12px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+}
+
+
+/* Active chapter indicator */
+
+.site-header .navigation a.active-chapter {
+    color: var(--terracotta);
+}
+
+.site-header .navigation a.active-chapter::after {
+    width: 100%;
+}
+
+html[data-theme="night"]
+.site-header .navigation a.active-chapter {
+    color: #e4c17f;
+}
+
+html[data-theme="night"]
+.site-header .navigation a.active-chapter::after {
+    background: #e4c17f;
+}
+
+
+/* ========================================
+   COMPLETE PORTFOLIO NAVIGATION
+   ======================================== */
+
+.site-header .navigation {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(10px, 1.2vw, 22px);
+}
+
+.site-header .navigation a {
+    position: relative;
+    white-space: nowrap;
+    font-size: 12px;
+    padding: 8px 0;
+    transition: color .3s ease;
+}
+
+.site-header .navigation a::after {
+    content: "";
+    position: absolute;
+    bottom: 2px;
+    left: 50%;
+    width: 0;
+    height: 1px;
+    background: var(--terracotta);
+    transform: translateX(-50%);
+    transition: width .3s ease;
+}
+
+.site-header .navigation a:hover {
+    color: var(--terracotta);
+}
+
+.site-header .navigation a:hover::after,
+.site-header .navigation a:focus-visible::after {
+    width: 100%;
+}
+
+/* Smooth navigation between chapters */
+
+html {
+    scroll-behavior: smooth;
+}
+
+#about,
+#education,
+#projects,
+#art,
+#universe,
+#cinema,
+#personality,
+#future-letter,
+#contact {
+    scroll-margin-top: 140px;
+}
+
+/* Compact desktop navigation */
+
+@media (min-width: 901px) and (max-width: 1250px) {
+
+    .site-header .navigation {
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .site-header .navigation a {
+        font-size: 11px;
+    }
+}
+
+/* Preserve mobile menu behaviour */
+
+@media (max-width: 900px) {
+
+    .site-header .navigation {
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .site-header .navigation a {
+        font-size: 15px;
+        padding: 8px 12px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+}
+
+
+/* Active chapter indicator */
+
+.site-header .navigation a.active-chapter {
+    color: var(--terracotta);
+}
+
+.site-header .navigation a.active-chapter::after {
+    width: 100%;
+}
+
+html[data-theme="night"]
+.site-header .navigation a.active-chapter {
+    color: #e4c17f;
+}
+
+html[data-theme="night"]
+.site-header .navigation a.active-chapter::after {
+    background: #e4c17f;
+}
+
+
+/* ========================================
+   MULTILINGUAL PORTFOLIO
+   ======================================== */
+
+.languages button {
+    position: relative;
+    transition: color .3s ease;
+}
+
+.languages button.language-active {
+    color: var(--terracotta);
+    font-weight: bold;
+}
+
+.languages button.language-active::after {
+    content: "";
+    position: absolute;
+    bottom: -4px;
+    left: 15%;
+    right: 15%;
+    height: 1px;
+    background: currentColor;
+}
+
+html[data-theme="night"]
+.languages button.language-active {
+    color: #e4c17f;
+}
+
+/* Longer Russian and Kazakh translations */
+
+html[lang="ru"] .site-header .navigation,
+html[lang="kk"] .site-header .navigation {
+    gap: clamp(8px, 1vw, 16px);
+}
+
+html[lang="ru"] .site-header .navigation a,
+html[lang="kk"] .site-header .navigation a {
+    font-size: 11px;
+}
+
+html[lang="ru"] .chapter h2,
+html[lang="kk"] .chapter h2 {
+    overflow-wrap: break-word;
+    hyphens: auto;
+}
+
+html[lang="ru"] .protocol-header,
+html[lang="kk"] .protocol-header {
+    letter-spacing: 1px;
+}
+
+html[lang="ru"] .inversion-interface h2,
+html[lang="kk"] .inversion-interface h2 {
+    font-size: 20px;
+}
+
+html[lang="ru"] .play-caption,
+html[lang="kk"] .play-caption {
+    letter-spacing: 2px;
+}
+
+@media (max-width: 900px) {
+
+    html[lang="ru"] .site-header .navigation a,
+    html[lang="kk"] .site-header .navigation a {
+        font-size: 14px;
+    }
+
+}
+
+
+/* ========================================
+   MULTILINGUAL PORTFOLIO
+   ======================================== */
+
+.languages button {
+    position: relative;
+    transition: color .3s ease;
+}
+
+.languages button.language-active {
+    color: var(--terracotta);
+    font-weight: bold;
+}
+
+.languages button.language-active::after {
+    content: "";
+    position: absolute;
+    bottom: -4px;
+    left: 15%;
+    right: 15%;
+    height: 1px;
+    background: currentColor;
+}
+
+html[data-theme="night"]
+.languages button.language-active {
+    color: #e4c17f;
+}
+
+/* Longer Russian and Kazakh translations */
+
+html[lang="ru"] .site-header .navigation,
+html[lang="kk"] .site-header .navigation {
+    gap: clamp(8px, 1vw, 16px);
+}
+
+html[lang="ru"] .site-header .navigation a,
+html[lang="kk"] .site-header .navigation a {
+    font-size: 11px;
+}
+
+html[lang="ru"] .chapter h2,
+html[lang="kk"] .chapter h2 {
+    overflow-wrap: break-word;
+    hyphens: auto;
+}
+
+html[lang="ru"] .protocol-header,
+html[lang="kk"] .protocol-header {
+    letter-spacing: 1px;
+}
+
+html[lang="ru"] .inversion-interface h2,
+html[lang="kk"] .inversion-interface h2 {
+    font-size: 20px;
+}
+
+html[lang="ru"] .play-caption,
+html[lang="kk"] .play-caption {
+    letter-spacing: 2px;
+}
+
+@media (max-width: 900px) {
+
+    html[lang="ru"] .site-header .navigation a,
+    html[lang="kk"] .site-header .navigation a {
+        font-size: 14px;
+    }
+
+}
+

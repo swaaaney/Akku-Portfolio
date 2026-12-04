@@ -1,0 +1,267 @@
+
+/* ========================================
+   THE GOLDEN MEMORY
+   ======================================== */
+
+.graduation-experience {
+    max-width: 1000px;
+    margin: 85px auto;
+}
+
+.graduation-heading {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.graduation-heading h3 {
+    font-family: Georgia, serif;
+    font-size: clamp(30px, 4vw, 55px);
+    margin: 15px 0;
+}
+
+.graduation-heading p {
+    font-family: Georgia, serif;
+    font-style: italic;
+}
+
+.graduation-symbol {
+    display: block;
+    font-size: 65px;
+    color: #b18a39;
+    margin: 15px 0;
+    animation: graduation-medal 5s ease-in-out infinite;
+}
+
+@keyframes graduation-medal {
+    0%, 100% {
+        transform: rotate(-10deg);
+    }
+
+    50% {
+        transform: rotate(10deg);
+        filter: drop-shadow(0 0 15px #d4af3777);
+    }
+}
+
+/* Vintage cinema frame */
+
+.golden-film-frame {
+    position: relative;
+    padding: 12px;
+    background: #28241d;
+    border: 2px solid #aa8748;
+    box-shadow: 10px 15px 30px #0003;
+    isolation: isolate;
+}
+
+.film-strip {
+    height: 22px;
+    margin: 6px 0;
+    background: repeating-linear-gradient(
+        90deg,
+        transparent 0 9px,
+        #c6b48e 9px 27px,
+        transparent 27px 39px
+    );
+    opacity: .85;
+}
+
+.graduation-screen {
+    position: relative;
+    overflow: hidden;
+    background: #14120e;
+}
+
+.graduation-screen video {
+    display: block;
+    width: 100%;
+    max-height: 650px;
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
+    background: #14120e;
+}
+
+/* Golden play button */
+
+.graduation-play {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    width: 100%;
+    border: none;
+    background: #1d160d55;
+    color: #fff0cc;
+    cursor: pointer;
+    transition: background .4s ease;
+}
+
+.graduation-play[hidden] {
+    display: none;
+}
+
+.graduation-play:hover {
+    background: #1d160d88;
+}
+
+.golden-play-circle {
+    display: grid;
+    place-items: center;
+    width: 90px;
+    height: 90px;
+    border: 2px solid #f4d89c;
+    border-radius: 50%;
+    background: #a67c3b99;
+    color: #fff0cc;
+    font-size: 32px;
+    padding-left: 5px;
+    box-shadow:
+        0 0 25px #d4af3766,
+        inset 0 0 20px #f5d89a33;
+    transition: transform .4s ease;
+}
+
+.graduation-play:hover .golden-play-circle {
+    transform: scale(1.15);
+}
+
+.play-caption {
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-shadow: 0 2px 5px #000;
+}
+
+/* Floating golden particles */
+
+.golden-dust {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 5;
+}
+
+.golden-particle {
+    position: absolute;
+    bottom: -10px;
+    border-radius: 50%;
+    background: #f8d98c;
+    box-shadow: 0 0 8px #e7bb55;
+    animation: golden-float linear infinite;
+}
+
+@keyframes golden-float {
+    0% {
+        opacity: 0;
+        transform: translateY(0);
+    }
+
+    20% {
+        opacity: .8;
+    }
+
+    80% {
+        opacity: .6;
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateY(-700px) translateX(30px);
+    }
+}
+
+.golden-film-frame.is-playing .golden-dust {
+    display: none;
+}
+
+/* Archive caption */
+
+.film-caption {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.film-caption span {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--terracotta);
+}
+
+.film-caption em {
+    font-family: Georgia, serif;
+    font-size: 16px;
+}
+
+.graduation-status {
+    text-align: center;
+    font-size: 14px;
+    color: var(--terracotta);
+}
+
+/* Night mode */
+
+html[data-theme="night"] .golden-film-frame {
+    border-color: #c9a65d;
+    box-shadow:
+        0 0 40px #d4af3733,
+        0 0 80px #d4af3711;
+}
+
+html[data-theme="night"] .graduation-symbol {
+    color: #f1d18a;
+    text-shadow: 0 0 25px #d4af3777;
+}
+
+@media (max-width: 600px) {
+
+    .graduation-experience {
+        margin: 50px auto;
+    }
+
+    .golden-film-frame {
+        padding: 6px;
+    }
+
+    .film-strip {
+        height: 12px;
+    }
+
+    .golden-play-circle {
+        width: 60px;
+        height: 60px;
+        font-size: 23px;
+    }
+
+    .play-caption {
+        font-size: 9px;
+        letter-spacing: 2px;
+    }
+
+    .film-caption {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .golden-particle {
+        display: none;
+    }
+
+    .graduation-symbol {
+        animation: none;
+    }
+
+    .golden-play-circle {
+        transition: none;
+    }
+}
+

@@ -1,0 +1,419 @@
+/* THE ART OF DREAMING */
+
+.theme-toggle {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    width: 64px;
+    height: 34px;
+    padding: 3px;
+    flex-shrink: 0;
+    border: 1px solid var(--line);
+    border-radius: 30px;
+    background: var(--cream);
+    color: var(--ink);
+}
+
+.theme-toggle span {
+    position: relative;
+    z-index: 2;
+    width: 26px;
+    text-align: center;
+    font-size: 19px;
+    line-height: 26px;
+}
+
+.theme-toggle::before {
+    content: "";
+    position: absolute;
+    left: 3px;
+    top: 3px;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: #dfb785;
+    transition: transform .5s ease;
+}
+
+html[data-theme="night"] .theme-toggle::before {
+    transform: translateX(30px);
+    background: #b69b67;
+}
+
+html[data-theme="night"] {
+    --paper: #141d2d;
+    --cream: #202c3e;
+    --forest: #e4d5b5;
+    --terracotta: #d9ae73;
+    --olive: #34465f;
+    --ink: #eee5d5;
+    --line: rgba(222,207,177,.23);
+    color-scheme: dark;
+}
+
+body,
+.site-header,
+.chapter,
+.hero,
+footer,
+.letter,
+.project-cover,
+.sketch-page {
+    transition:
+        background-color .7s ease,
+        color .7s ease,
+        border-color .7s ease;
+}
+
+/* Night landscape */
+
+html[data-theme="night"] .hero {
+    background: linear-gradient(
+        155deg,
+        #0a1121,
+        #17273e 65%,
+        #263950
+    );
+}
+
+html[data-theme="night"] .sun {
+    background: radial-gradient(
+        circle at 35% 30%,
+        #fff5d7,
+        #e9d6a4 70%,
+        #c3ae7e
+    );
+
+    box-shadow:
+        0 0 45px rgba(255,230,175,.45),
+        0 0 100px rgba(255,230,175,.2),
+        0 0 160px rgba(190,210,255,.12);
+}
+
+html[data-theme="night"] .mountain-back {
+    background: #3b4c67;
+}
+
+html[data-theme="night"] .mountain-middle {
+    background: #22334c;
+}
+
+html[data-theme="night"] .mountain-front {
+    background: #101b2c;
+}
+
+html[data-theme="night"] .hero h1 {
+    color: #f1e6cd;
+}
+
+html[data-theme="night"] .hero h1 em {
+    color: #d9ae73;
+}
+
+html[data-theme="night"] .hero-art::before,
+html[data-theme="night"] .hero-art::after {
+    opacity: .12;
+}
+
+html[data-theme="night"] .art-star {
+    color: #e8d6ac;
+    text-shadow: 0 0 15px #d9ae73;
+}
+
+/* Stars */
+
+.night-sky {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 1s ease;
+}
+
+html[data-theme="night"] .night-sky {
+    opacity: 1;
+}
+
+.night-stars {
+    position: absolute;
+    inset: 0;
+}
+
+.night-star {
+    position: absolute;
+    border-radius: 50%;
+    background: #fff5d8;
+    box-shadow: 0 0 7px #fff0c2;
+}
+
+html[data-theme="night"] .night-star {
+    animation: star-twinkle var(--duration)
+        ease-in-out var(--delay) infinite alternate;
+}
+
+@keyframes star-twinkle {
+    from {
+        opacity: .2;
+        transform: scale(.75);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1.25);
+    }
+}
+
+/* Shooting stars */
+
+.shooting-star {
+    position: absolute;
+    width: 130px;
+    height: 2px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #e7edff
+    );
+    border-radius: 50%;
+    opacity: 0;
+}
+
+.shooting-one {
+    top: 12%;
+    left: 55%;
+}
+
+.shooting-two {
+    top: 25%;
+    left: 25%;
+}
+
+.shooting-three {
+    top: 8%;
+    left: 75%;
+}
+
+html[data-theme="night"] .shooting-one {
+    animation: shooting 12s 2s infinite;
+}
+
+html[data-theme="night"] .shooting-two {
+    animation: shooting 17s 6s infinite;
+}
+
+html[data-theme="night"] .shooting-three {
+    animation: shooting 21s 10s infinite;
+}
+
+@keyframes shooting {
+    0%, 72% {
+        opacity: 0;
+        transform: translate(0,0) rotate(35deg);
+    }
+
+    75% {
+        opacity: 1;
+    }
+
+    83%, 100% {
+        opacity: 0;
+        transform: translate(300px,210px)
+                   rotate(35deg);
+    }
+}
+
+/* Midnight journal */
+
+html[data-theme="night"] .site-header {
+    background: #141d2d;
+}
+
+html[data-theme="night"] .chapter {
+    background-color: #182335;
+    color: #eee5d5;
+}
+
+html[data-theme="night"] .about,
+html[data-theme="night"] .projects,
+html[data-theme="night"] .contact {
+    background-color: #141d2d;
+}
+
+html[data-theme="night"] .achievement,
+html[data-theme="night"] .cinematic-universe {
+    background-color: #0b1423;
+    color: #eee5d5;
+}
+
+html[data-theme="night"] footer {
+    background: #0b1423;
+    color: #eee5d5;
+}
+
+/* Preserve the vintage photographs */
+
+html[data-theme="night"] .portrait-composition,
+html[data-theme="night"] .memory-polaroid {
+    background: #e7dbc3;
+    color: #292b30;
+    box-shadow: 8px 12px 25px rgba(0,0,0,.3);
+}
+
+html[data-theme="night"] .portrait-composition p,
+html[data-theme="night"] .memory-polaroid span {
+    color: #292b30;
+}
+
+html[data-theme="night"] .sketch-page,
+html[data-theme="night"] .letter {
+    background: #263246;
+    color: #eee5d5;
+}
+
+html[data-theme="night"] .letter {
+    box-shadow: 0 0 45px rgba(217,174,115,.12);
+}
+
+html[data-theme="night"] .ponti-cover {
+    background: #193b35;
+}
+
+html[data-theme="night"] .movie-cover {
+    background: #292638;
+}
+
+html[data-theme="night"] .eco-cover {
+    background: #344636;
+}
+
+html[data-theme="night"] .project-cover {
+    color: #eee5d5;
+}
+
+html[data-theme="night"] .languages button.active {
+    background: #d9ae73;
+    color: #141d2d;
+}
+
+/* Mountain entrance remains animated */
+
+html[data-theme="night"] .mountain-back {
+    animation: mountain-rise 1.8s
+        cubic-bezier(.2,.7,.2,1) .1s both;
+}
+
+html[data-theme="night"] .mountain-middle {
+    animation: mountain-rise 1.6s
+        cubic-bezier(.2,.7,.2,1) .35s both;
+}
+
+html[data-theme="night"] .mountain-front {
+    animation: mountain-rise 1.4s
+        cubic-bezier(.2,.7,.2,1) .6s both;
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+    .theme-toggle {
+        width: 54px;
+        height: 30px;
+    }
+
+    .theme-toggle span {
+        width: 22px;
+        font-size: 16px;
+        line-height: 22px;
+    }
+
+    .theme-toggle::before {
+        width: 22px;
+        height: 22px;
+    }
+
+    html[data-theme="night"] .theme-toggle::before {
+        transform: translateX(24px);
+    }
+
+    .header-controls {
+        gap: 5px;
+    }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+
+/* ========================================
+   MEMORY CARDS — FINAL CONTRAST FIX
+   ======================================== */
+
+/* Altyn Belgi */
+
+.golden-memory {
+    background: linear-gradient(
+        135deg,
+        #f5efe3,
+        #d9c49a
+    ) !important;
+    color: #49371f !important;
+}
+
+.golden-memory h3 {
+    color: #49371f !important;
+}
+
+.golden-memory p {
+    color: #59472e !important;
+}
+
+.golden-memory .eyebrow {
+    color: #785a2b !important;
+}
+
+.golden-memory .gold-medal {
+    color: #a47b27 !important;
+    filter: drop-shadow(0 0 8px #d4af3755);
+}
+
+.golden-memory:hover {
+    box-shadow: 0 0 35px #d4af3744;
+}
+
+/* Aquarium */
+
+.aquarium-memory {
+    background: linear-gradient(
+        135deg,
+        #203b49,
+        #142d3b
+    ) !important;
+    color: #f1f5f4 !important;
+}
+
+.aquarium-memory h3 {
+    color: #f1f5f4 !important;
+}
+
+.aquarium-memory p {
+    color: #d3e5e9 !important;
+}
+
+.aquarium-memory .eyebrow {
+    color: #a5d6df !important;
+}
+
+.aquarium-memory .ocean-decoration {
+    color: #a5d6df !important;
+    text-shadow: 0 0 15px #a5d6df66;
+}
+

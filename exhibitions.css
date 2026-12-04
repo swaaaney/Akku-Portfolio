@@ -1,0 +1,443 @@
+
+/* ========================================
+   THE PROJECT EXHIBITIONS
+   ======================================== */
+
+.exhibition-intro {
+    max-width: 650px;
+    margin-bottom: 50px;
+}
+
+.project-exhibitions {
+    display: flex;
+    flex-direction: column;
+    gap: 75px;
+}
+
+.project-exhibition {
+    position: relative;
+    padding: clamp(20px, 5vw, 55px);
+    border: 1px solid var(--exhibition-accent);
+    background: var(--exhibition-bg);
+    color: var(--exhibition-text);
+    box-shadow: 10px 15px 30px #0002;
+    overflow: hidden;
+}
+
+/* Individual project palettes */
+
+.ponti-exhibition {
+    --exhibition-bg: #171b19;
+    --exhibition-text: #eee6d4;
+    --exhibition-accent: #c7a45e;
+}
+
+.movie-exhibition {
+    --exhibition-bg: #452a30;
+    --exhibition-text: #f2e5d5;
+    --exhibition-accent: #d7a48b;
+}
+
+.eco-exhibition {
+    --exhibition-bg: #30483b;
+    --exhibition-text: #e8eddf;
+    --exhibition-accent: #b6c69c;
+}
+
+/* Exhibition headings */
+
+.exhibition-heading {
+    position: relative;
+    margin-bottom: 35px;
+}
+
+.exhibition-number {
+    display: block;
+    color: var(--exhibition-accent);
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+.exhibition-heading h3 {
+    color: var(--exhibition-text);
+    font-family: Georgia, serif;
+    font-size: clamp(40px, 7vw, 85px);
+    line-height: 1.1;
+    margin: 20px 0 10px;
+}
+
+.exhibition-subtitle {
+    color: var(--exhibition-accent);
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: clamp(17px, 2.5vw, 25px);
+}
+
+.exhibition-badge {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 6px 12px;
+    border: 1px solid #c7a45e;
+    border-radius: 30px;
+    color: #e2c786;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+/* Screenshot gallery */
+
+.exhibition-gallery {
+    position: relative;
+}
+
+.exhibition-screen {
+    position: relative;
+    background: #101211;
+    border: 1px solid var(--exhibition-accent);
+    overflow: hidden;
+    touch-action: pan-y;
+}
+
+.exhibition-screen .gallery-image {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: contain;
+    background: #101211;
+    cursor: zoom-in;
+}
+
+.gallery-image.image-changing {
+    animation: exhibition-image-reveal .4s ease;
+}
+
+@keyframes exhibition-image-reveal {
+    from {
+        opacity: .4;
+        transform: scale(.985);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Gallery controls */
+
+.gallery-arrow,
+.gallery-expand {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    background: #101211cc;
+    border: 1px solid var(--exhibition-accent);
+    color: #fff4df;
+    cursor: pointer;
+    transition: background .25s ease;
+}
+
+.gallery-arrow:hover,
+.gallery-expand:hover {
+    background: #101211;
+}
+
+.gallery-arrow {
+    top: 50%;
+    transform: translateY(-50%);
+    width: 42px;
+    height: 58px;
+    font-size: 35px;
+}
+
+.gallery-prev {
+    left: 12px;
+}
+
+.gallery-next {
+    right: 12px;
+}
+
+.gallery-expand {
+    top: 12px;
+    right: 12px;
+    width: 42px;
+    height: 42px;
+    font-size: 25px;
+}
+
+.gallery-counter {
+    position: absolute;
+    bottom: 12px;
+    right: 12px;
+    background: #101211cc;
+    color: #fff4df;
+    padding: 8px 12px;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+/* Screenshot thumbnails */
+
+.gallery-thumbnails {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    padding: 15px 0 10px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--exhibition-accent) transparent;
+}
+
+.gallery-thumbnail {
+    flex: 0 0 105px;
+    padding: 3px;
+    border: 1px solid transparent;
+    background: #ffffff0d;
+    opacity: .55;
+    cursor: pointer;
+    transition: opacity .3s ease;
+}
+
+.gallery-thumbnail img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+}
+
+.gallery-thumbnail:hover,
+.gallery-thumbnail[aria-pressed="true"] {
+    opacity: 1;
+    border-color: var(--exhibition-accent);
+}
+
+/* Cinema film strips */
+
+.exhibition-film-strip {
+    height: 18px;
+    margin: 10px 0;
+    background: repeating-linear-gradient(
+        90deg,
+        transparent 0 10px,
+        #d7a48b 10px 27px,
+        transparent 27px 38px
+    );
+    opacity: .75;
+}
+
+/* Decorative browser */
+
+.exhibition-browser {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px;
+    background: #e3e9dc;
+    border-radius: 8px 8px 0 0;
+}
+
+.browser-dot {
+    width: 9px;
+    height: 9px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #82917b;
+}
+
+.browser-dot:first-child {
+    background: #bb8270;
+}
+
+.browser-dot:nth-child(2) {
+    background: #c4ae76;
+}
+
+.browser-address {
+    flex: 1;
+    margin-left: 10px;
+    padding: 6px 12px;
+    background: #f3f5ef;
+    color: #405544;
+    font-size: 11px;
+    text-align: center;
+    border-radius: 4px;
+}
+
+/* Exhibition descriptions */
+
+.exhibition-description {
+    position: relative;
+    margin-top: 35px;
+    padding-top: 30px;
+    border-top: 1px solid var(--exhibition-accent);
+}
+
+.exhibition-description h4 {
+    font-family: Georgia, serif;
+    color: var(--exhibition-text);
+    font-size: clamp(25px, 4vw, 40px);
+    margin: 0 45px 20px 0;
+}
+
+.project-exhibition .exhibition-description p {
+    color: var(--exhibition-text);
+    max-width: 750px;
+    line-height: 1.8;
+}
+
+.exhibition-decoration {
+    position: absolute;
+    top: 25px;
+    right: 0;
+    font-size: 40px;
+    color: var(--exhibition-accent);
+}
+
+.exhibition-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.exhibition-tags span {
+    padding: 7px 15px;
+    border: 1px solid var(--exhibition-accent);
+    color: var(--exhibition-accent);
+    border-radius: 30px;
+    font-size: 12px;
+}
+
+/* Night-mode atmosphere */
+
+html[data-theme="night"] .ponti-exhibition {
+    box-shadow: 0 0 45px #c7a45e22;
+}
+
+html[data-theme="night"] .movie-exhibition {
+    box-shadow: 0 0 45px #d7a48b22;
+}
+
+html[data-theme="night"] .eco-exhibition {
+    box-shadow: 0 0 45px #b6c69c22;
+}
+
+/* Fullscreen image preview */
+
+.exhibition-lightbox {
+    width: min(1400px, 95vw);
+    max-width: 95vw;
+    max-height: 95vh;
+    box-sizing: border-box;
+    padding: 20px;
+    background: #111715;
+    border: 1px solid #c7a45e;
+    color: #f3e8d1;
+}
+
+.exhibition-lightbox::backdrop {
+    background: #000e;
+}
+
+.lightbox-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.lightbox-title {
+    font-family: Georgia, serif;
+    font-size: 20px;
+    color: #f3e8d1;
+}
+
+.lightbox-close,
+.lightbox-prev,
+.lightbox-next {
+    padding: 8px 15px;
+    background: transparent;
+    color: #f3e8d1;
+    border: 1px solid #c7a45e;
+    cursor: pointer;
+}
+
+.lightbox-close {
+    font-size: 24px;
+}
+
+.lightbox-image {
+    display: block;
+    width: 100%;
+    max-height: 72vh;
+    object-fit: contain;
+}
+
+.lightbox-navigation {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    margin-top: 15px;
+}
+
+.lightbox-navigation[hidden] {
+    display: none;
+}
+
+@media (max-width: 600px) {
+
+    .project-exhibitions {
+        gap: 40px;
+    }
+
+    .project-exhibition {
+        padding: 20px 15px;
+    }
+
+    .gallery-arrow {
+        width: 32px;
+        height: 45px;
+        font-size: 25px;
+    }
+
+    .gallery-prev {
+        left: 5px;
+    }
+
+    .gallery-next {
+        right: 5px;
+    }
+
+    .gallery-thumbnail {
+        flex-basis: 75px;
+    }
+
+    .exhibition-decoration {
+        font-size: 28px;
+    }
+
+    .exhibition-number {
+        letter-spacing: 2px;
+        font-size: 10px;
+    }
+
+    .exhibition-lightbox {
+        padding: 12px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .gallery-image.image-changing {
+        animation: none;
+    }
+
+    .gallery-thumbnail,
+    .gallery-arrow,
+    .gallery-expand {
+        transition: none;
+    }
+}
+
