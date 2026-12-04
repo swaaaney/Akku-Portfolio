@@ -106,11 +106,89 @@
 
         <div class="portrait-composition">
             <div class="portrait-frame">
-                <span class="monogram" aria-hidden="true">AB.</span>
+                <img src="assets/images/about-me.jpg"
+                     alt="Portrait overlooking the city"
+                     class="personal-photo"
+                     loading="lazy">
             </div>
             <p data-i18n="portraitCaption">A story still being written.</p>
         </div>
     </div>
+</section>
+
+
+<section class="chapter memories" id="memories">
+
+    <div class="chapter-label">
+        <span>01.5</span>
+        <span data-i18n="memoriesLabel">PIECES OF MY LIFE</span>
+    </div>
+
+    <h2 data-i18n="memoriesTitle">Before becoming.</h2>
+
+    <p class="memories-intro" data-i18n="memoriesIntro">
+        Every person is a collection of little moments,
+        memories and people who make life special.
+    </p>
+
+    <div class="sisters-story">
+
+        <div class="memory-polaroid childhood-photo">
+            <img src="assets/images/childhood.webp"
+                 alt="Childhood memories with my sister"
+                 loading="lazy">
+            <span data-i18n="childhoodCaption">Where it all began.</span>
+        </div>
+
+        <div class="sisters-note">
+            <span class="handwritten-star" aria-hidden="true">✧</span>
+
+            <h3 data-i18n="sistersTitle">Growing up together.</h3>
+
+            <p data-i18n="sistersText">
+                My sister Dariya has been part of my story
+                since the very beginning.
+                From childhood memories to new adventures,
+                we have grown up together.
+            </p>
+
+            <em data-i18n="sistersQuote">
+                Different chapters, the same story.
+            </em>
+        </div>
+
+        <div class="memory-polaroid grown-photo">
+            <img src="assets/images/sisters.webp"
+                 alt="A recent photograph with my sister"
+                 loading="lazy">
+            <span data-i18n="grownCaption">Years later, still together.</span>
+        </div>
+
+    </div>
+
+    <div class="aquarium-memory">
+        <img src="assets/images/aquarium.webp"
+             alt="A visit to the aquarium"
+             loading="lazy">
+
+        <div>
+            <span class="eyebrow" data-i18n="aquariumLabel">
+                A LITTLE MOMENT
+            </span>
+
+            <h3 data-i18n="aquariumTitle">
+                A world beneath the surface.
+            </h3>
+
+            <p data-i18n="aquariumText">
+                There is something beautiful about discovering
+                worlds that are different from our own.
+            </p>
+
+            <span class="ocean-decoration" aria-hidden="true">✧ · ✦ · ✧</span>
+        </div>
+    </div>
+
 </section>
 
 <section class="chapter education" id="education">
@@ -143,7 +221,42 @@
         </article>
     </div>
 
-    <h3 class="subject-heading" data-i18n="subjectsTitle">
+    
+<div class="school-memories">
+
+    <article class="school-memory">
+        <img src="assets/images/grade-nine.webp"
+             alt="Graduation from ninth grade"
+             loading="lazy">
+
+        <div>
+            <span class="eyebrow" data-i18n="gradeNineLabel">CHAPTER 01</span>
+            <h3 data-i18n="gradeNineTitle">A little milestone.</h3>
+            <p data-i18n="gradeNineText">
+                I completed ninth grade with a certificate of distinction.
+            </p>
+        </div>
+    </article>
+
+    <article class="school-memory golden-memory">
+        <img src="assets/images/altyn-belgi.webp"
+             alt="School graduation ceremony"
+             loading="lazy">
+
+        <div>
+            <span class="eyebrow" data-i18n="graduationLabel">CHAPTER 02</span>
+            <span class="gold-medal" aria-hidden="true">✷</span>
+            <h3>Altyn Belgi</h3>
+            <p data-i18n="graduationText">
+                I graduated from school with Altyn Belgi,
+                a distinction recognizing academic excellence.
+            </p>
+        </div>
+    </article>
+
+</div>
+
+<h3 class="subject-heading" data-i18n="subjectsTitle">
         Selected academic subjects
     </h3>
 
@@ -168,11 +281,32 @@
     </div>
 
     <div class="achievement-grid">
-        <div class="travel-poster">
-            <span>CHINA · 2026</span>
-            <strong>KARAMAY</strong>
-            <div class="poster-sun" aria-hidden="true"></div>
-            <span>CHEM-E-CAR</span>
+        <div class="travel-collage">
+            <div class="travel-stamp">
+                KARAMAY<br>CHINA<br>2026
+            </div>
+
+            <span class="collage-title">Memories.</span>
+
+            <button class="polaroid photo-main"
+                    data-photo="china-kbtu.webp"
+                    type="button">
+                <img src="assets/images/china-kbtu.webp"
+                     alt="KBTU at Chem-E-Car"
+                     loading="lazy">
+                <span>Karamay, 2026</span>
+            </button>
+
+            <button class="polaroid photo-small"
+                    data-photo="china-team.webp"
+                    type="button">
+                <img src="assets/images/china-team.webp"
+                     alt="Competition team"
+                     loading="lazy">
+                <span>Chem-E-Car</span>
+            </button>
+
+            <span class="collage-note">A chapter to remember.</span>
         </div>
 
         <div>
@@ -195,6 +329,86 @@
     </div>
 </section>
 
+
+<section class="travel-album" id="china-album">
+    <div class="album-heading">
+        <span class="eyebrow" data-i18n="albumLabel">
+            POSTCARDS FROM CHINA
+        </span>
+        <h2 data-i18n="albumTitle">Little moments.</h2>
+        <p data-i18n="albumText">
+            Seven memories from an unforgettable journey.
+        </p>
+    </div>
+
+    <div class="album-grid">
+
+        <button class="album-photo"
+                data-photo="china-team.webp"
+                type="button">
+            <img src="assets/images/china-team.webp"
+                 alt="Team"
+                 loading="lazy">
+            <span data-i18n="photo0">Team</span>
+        </button>
+
+        <button class="album-photo"
+                data-photo="china-friends.webp"
+                type="button">
+            <img src="assets/images/china-friends.webp"
+                 alt="New connections"
+                 loading="lazy">
+            <span data-i18n="photo1">New connections</span>
+        </button>
+
+        <button class="album-photo"
+                data-photo="china-kbtu.webp"
+                type="button">
+            <img src="assets/images/china-kbtu.webp"
+                 alt="KBTU"
+                 loading="lazy">
+            <span data-i18n="photo2">KBTU</span>
+        </button>
+
+        <button class="album-photo"
+                data-photo="china-event.webp"
+                type="button">
+            <img src="assets/images/china-event.webp"
+                 alt="Competition"
+                 loading="lazy">
+            <span data-i18n="photo3">Competition</span>
+        </button>
+
+        <button class="album-photo"
+                data-photo="china-portrait.webp"
+                type="button">
+            <img src="assets/images/china-portrait.webp"
+                 alt="A moment in China"
+                 loading="lazy">
+            <span data-i18n="photo4">A moment in China</span>
+        </button>
+
+        <button class="album-photo"
+                data-photo="china-travel.webp"
+                type="button">
+            <img src="assets/images/china-travel.webp"
+                 alt="Exploring Karamay"
+                 loading="lazy">
+            <span data-i18n="photo5">Exploring Karamay</span>
+        </button>
+
+        <button class="album-photo"
+                data-photo="china-memories.webp"
+                type="button">
+            <img src="assets/images/china-memories.webp"
+                 alt="Memories"
+                 loading="lazy">
+            <span data-i18n="photo6">Memories</span>
+        </button>
+
+    </div>
+</section>
+
 <section class="chapter projects" id="projects">
     <div class="chapter-label">
         <span>04</span>
@@ -212,6 +426,9 @@
             </div>
             <p class="eyebrow">01 / UNITY</p>
             <h3>Ponti-Man</h3>
+       <span class="project-status" data-i18n="inProgress">
+           Work in progress
+       </span>
             <p data-i18n="pontiText">
                 A game inspired by the classic Pac-Man.
             </p>
@@ -271,50 +488,286 @@
     <div id="artwork-gallery" class="artwork-gallery"></div>
 </section>
 
+
 <section class="chapter universe" id="universe">
+
     <div class="chapter-label">
         <span>06</span>
         <span data-i18n="chapterUniverse">MY LITTLE UNIVERSE</span>
     </div>
 
-    <h2 data-i18n="universeTitle">Things that inspire me.</h2>
+    <h2 data-i18n="soundtrackTitle">The soundtrack of my life.</h2>
 
-    <div class="universe-grid">
+    <p class="soundtrack-intro" data-i18n="soundtrackIntro">
+        Every chapter has its own soundtrack.
+    </p>
 
-        <article class="music-panel">
-            <div class="vinyl" aria-hidden="true"></div>
-            <h3 data-i18n="musicTitle">My soundtrack</h3>
-            <ul>
-                <li>Taylor Swift</li>
-                <li>Olivia Rodrigo</li>
-                <li>The Neighbourhood</li>
-                <li>Billie Eilish</li>
-                <li>Sufjan Stevens</li>
-            </ul>
-        </article>
+    <div class="record-player" id="record-player">
 
-        <article class="cinema-panel">
-            <p class="eyebrow" data-i18n="favoriteMovie">FAVORITE MOVIE</p>
-            <div class="tenet-poster" aria-hidden="true">TENET</div>
-            <h3>Tenet</h3>
-            <p>Christopher Nolan · 2020</p>
-        </article>
+        <div class="turntable">
 
-        <article class="books-panel">
-            <h3 data-i18n="worldsTitle">Fictional worlds</h3>
-            <p data-i18n="booksText">
-                I love fantasy and dystopian literature.
-            </p>
-            <ul>
-                <li>The Hunger Games</li>
-                <li>Avengers</li>
-                <li>Harry Potter</li>
-                <li>The Maze Runner</li>
-                <li>Attack on Titan</li>
-            </ul>
-        </article>
+            <span class="player-edition">AKKU'S COLLECTION / VOL. 01</span>
+
+            <div class="record-stage">
+                <div class="music-record" id="music-record">
+                    <div class="record-center">
+                        <span>AB.</span>
+                        <small>33 RPM</small>
+                    </div>
+                </div>
+
+                <div class="tonearm" aria-hidden="true"></div>
+            </div>
+
+            <div class="now-playing">
+                <span class="eyebrow" data-i18n="nowPlaying">NOW PLAYING</span>
+                <h3 id="track-title">CANCELLED!</h3>
+                <p id="track-artist">Taylor Swift</p>
+            </div>
+
+            <div class="track-progress">
+                <span id="current-time">0:00</span>
+
+                <input type="range" id="music-progress"
+                       min="0" max="100" value="0"
+                       aria-label="Playback position">
+
+                <span id="total-time">0:00</span>
+            </div>
+
+            <div class="player-controls">
+                <button type="button" id="previous-track"
+                        aria-label="Previous track">⏮</button>
+
+                <button type="button" id="play-track"
+                        aria-label="Play">▶</button>
+
+                <button type="button" id="next-track"
+                        aria-label="Next track">⏭</button>
+            </div>
+
+            <div class="volume-control">
+                <span>♪</span>
+                <input type="range" id="music-volume"
+                       min="0" max="1" step="0.01" value="0.6"
+                       aria-label="Volume">
+            </div>
+
+            <p id="music-status" role="status"></p>
+
+            <audio id="portfolio-audio" preload="metadata"></audio>
+
+        </div>
+
+        <div class="playlist-panel">
+
+            <span class="eyebrow">SIDE A / 05 TRACKS</span>
+
+            <h3 data-i18n="playlistTitle">My personal playlist.</h3>
+
+            <div class="playlist-tracks" id="playlist-tracks"></div>
+
+            <div class="playlist-note">
+                <span>✦</span>
+                <p data-i18n="playlistNote">
+                    A little collection of songs that feel like home.
+                </p>
+            </div>
+
+            <span class="playlist-signature">With love, Akku.</span>
+
+        </div>
 
     </div>
+
+</section>
+
+
+
+<section class="chapter cinematic-universe" id="cinema">
+
+    <div class="chapter-label">
+        <span>06.5</span>
+        <span data-i18n="cinemaLabel">BEYOND REALITY</span>
+    </div>
+
+    <h2 data-i18n="cinemaTitle">Universes I belong to.</h2>
+
+    <p data-i18n="cinemaIntro">
+        Some stories stay with us long after the credits roll.
+    </p>
+
+    <p class="cinema-hint" data-i18n="cinemaHint">
+        Hover over a poster or tap it to discover its magic.
+    </p>
+
+    
+<div class="tenet-feature">
+
+    <button type="button"
+            class="cinematic-card effect-tenet"
+            aria-label="Tenet: toggle time inversion effect"
+            aria-pressed="false">
+
+        <div class="cinematic-poster">
+
+            <img src="assets/images/tenet.webp"
+                 alt="Tenet movie poster"
+                 loading="lazy">
+
+            <span class="effect-layer" aria-hidden="true"></span>
+
+            <span class="time-clock clock-forward" aria-hidden="true"></span>
+            <span class="time-clock clock-reverse" aria-hidden="true"></span>
+
+            <span class="time-particles" aria-hidden="true"></span>
+
+            <span class="inversion-label" aria-hidden="true">
+                TIME INVERSION
+            </span>
+
+        </div>
+
+    </button>
+
+    <div class="tenet-description">
+
+        <span class="eyebrow" data-i18n="tenetFavorite">
+            MY FAVORITE FILM
+        </span>
+
+        <h3 class="tenet-heading">TENET</h3>
+
+        <p class="tenet-director">Christopher Nolan · 2020</p>
+
+        <div class="time-divider" aria-hidden="true">
+            ← ─── ◈ ─── →
+        </div>
+
+        <p data-i18n="tenetDescription">
+            A cinematic universe where time moves in both
+            directions and every detail has a meaning.
+            A story that challenges the way we perceive reality.
+        </p>
+
+        <div class="tenet-tags">
+            <span>TIME</span>
+            <span>INVERSION</span>
+            <span>SCI-FI</span>
+        </div>
+
+        <p class="tenet-instruction" data-i18n="tenetInstruction">
+            Hover or tap to experience time inversion.
+        </p>
+
+    </div>
+
+</div>
+
+<div class="cinematic-grid">
+
+        <button type="button"
+                class="cinematic-card effect-fire"
+                aria-label="The Hunger Games: toggle visual effect"
+                aria-pressed="false">
+
+            <div class="cinematic-poster">
+                <img src="assets/images/hunger-games.webp"
+                     alt="The Hunger Games poster"
+                     loading="lazy">
+
+                <span class="effect-layer" aria-hidden="true"></span>
+
+                <span class="effect-symbol" aria-hidden="true"></span>
+            </div>
+
+            <span class="film-number">01 / COLLECTION</span>
+            <strong>The Hunger Games</strong>
+
+        </button>
+
+        <button type="button"
+                class="cinematic-card effect-magic"
+                aria-label="Harry Potter: toggle visual effect"
+                aria-pressed="false">
+
+            <div class="cinematic-poster">
+                <img src="assets/images/harry-potter.webp"
+                     alt="Harry Potter poster"
+                     loading="lazy">
+
+                <span class="effect-layer" aria-hidden="true"></span>
+
+                <span class="effect-symbol" aria-hidden="true"></span>
+            </div>
+
+            <span class="film-number">02 / COLLECTION</span>
+            <strong>Harry Potter</strong>
+
+        </button>
+
+        <button type="button"
+                class="cinematic-card effect-energy"
+                aria-label="Avengers: toggle visual effect"
+                aria-pressed="false">
+
+            <div class="cinematic-poster">
+                <img src="assets/images/avengers.webp"
+                     alt="Avengers poster"
+                     loading="lazy">
+
+                <span class="effect-layer" aria-hidden="true"></span>
+
+                <span class="effect-symbol" aria-hidden="true"></span>
+            </div>
+
+            <span class="film-number">03 / COLLECTION</span>
+            <strong>Avengers</strong>
+
+        </button>
+
+        <button type="button"
+                class="cinematic-card effect-maze"
+                aria-label="The Maze Runner: toggle visual effect"
+                aria-pressed="false">
+
+            <div class="cinematic-poster">
+                <img src="assets/images/maze-runner.webp"
+                     alt="The Maze Runner poster"
+                     loading="lazy">
+
+                <span class="effect-layer" aria-hidden="true"></span>
+
+                <span class="effect-symbol" aria-hidden="true"></span>
+            </div>
+
+            <span class="film-number">04 / COLLECTION</span>
+            <strong>The Maze Runner</strong>
+
+        </button>
+
+        <button type="button"
+                class="cinematic-card effect-titan"
+                aria-label="Attack on Titan: toggle visual effect"
+                aria-pressed="false">
+
+            <div class="cinematic-poster">
+                <img src="assets/images/attack-on-titan.webp"
+                     alt="Attack on Titan poster"
+                     loading="lazy">
+
+                <span class="effect-layer" aria-hidden="true"></span>
+
+                <span class="effect-symbol" aria-hidden="true"></span>
+            </div>
+
+            <span class="film-number">05 / COLLECTION</span>
+            <strong>Attack on Titan</strong>
+
+        </button>
+
+    </div>
+
 </section>
 
 <section class="chapter contact" id="contact">
@@ -359,6 +812,31 @@
     </p>
     <a href="#home" data-i18n="backTop">Back to top ↑</a>
 </footer>
+
+
+<dialog id="photo-viewer" aria-label="Photo gallery">
+    <div class="viewer-content">
+        <button id="close-viewer"
+                class="viewer-close"
+                aria-label="Close"
+                type="button">×</button>
+
+        <button id="previous-photo"
+                class="viewer-arrow"
+                aria-label="Previous photo"
+                type="button">❮</button>
+
+        <figure>
+            <img id="viewer-image" alt="">
+            <figcaption id="photo-counter"></figcaption>
+        </figure>
+
+        <button id="next-photo"
+                class="viewer-arrow"
+                aria-label="Next photo"
+                type="button">❯</button>
+    </div>
+</dialog>
 
 </body>
 </html>

@@ -766,3 +766,1882 @@ footer p {
         scroll-behavior: auto !important;
     }
 }
+
+/* ==================================
+   VERSION 2 — TRAVEL JOURNAL
+   ================================== */
+
+.personal-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.travel-collage {
+    position: relative;
+    min-height: 550px;
+    isolation: isolate;
+}
+
+.travel-collage::before {
+    content: "";
+    position: absolute;
+    width: 240px;
+    height: 240px;
+    border-radius: 50%;
+    background: #b85d36;
+    right: 0;
+    top: 10px;
+    z-index: -1;
+}
+
+.collage-title {
+    position: absolute;
+    top: 0;
+    left: 0;
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: clamp(35px, 5vw, 65px);
+    color: #e8dfcd;
+}
+
+.travel-stamp {
+    position: absolute;
+    right: 0;
+    top: 20px;
+    padding: 20px;
+    border: 2px dashed #e8dfcd;
+    border-radius: 50%;
+    color: #e8dfcd;
+    text-align: center;
+    font-size: 11px;
+    letter-spacing: 2px;
+    transform: rotate(15deg);
+    z-index: 5;
+}
+
+.polaroid {
+    position: absolute;
+    padding: 12px 12px 20px;
+    border: none;
+    background: #f5efe3;
+    color: #263d34;
+    box-shadow: 8px 12px 25px #0004;
+    transition: transform .4s ease;
+}
+
+.polaroid img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4/5;
+    object-fit: cover;
+}
+
+.polaroid span {
+    display: block;
+    padding-top: 12px;
+    font-family: Georgia, serif;
+    font-style: italic;
+}
+
+.photo-main {
+    width: 65%;
+    top: 90px;
+    left: 0;
+    transform: rotate(-7deg);
+}
+
+.photo-small {
+    width: 48%;
+    right: 0;
+    bottom: 25px;
+    transform: rotate(9deg);
+    z-index: 2;
+}
+
+.photo-small img {
+    aspect-ratio: 4/3;
+}
+
+.polaroid:hover {
+    transform: rotate(0) scale(1.04);
+    z-index: 6;
+}
+
+.collage-note {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    font-family: Georgia, serif;
+    font-style: italic;
+    color: #e8dfcd;
+}
+
+.travel-album {
+    padding: 90px 8%;
+    background: #d7c9ae;
+    overflow: hidden;
+}
+
+.album-heading {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.album-heading h2 {
+    margin-top: 20px;
+    color: var(--forest);
+}
+
+.album-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 35px;
+    align-items: center;
+}
+
+.album-photo {
+    position: relative;
+    border: 0;
+    padding: 10px 10px 20px;
+    background: var(--cream);
+    color: var(--forest);
+    box-shadow: 5px 8px 15px #0002;
+    transform: rotate(-3deg);
+    transition: transform .3s ease;
+}
+
+.album-photo:nth-child(even) {
+    transform: rotate(4deg);
+}
+
+.album-photo::before {
+    content: "";
+    position: absolute;
+    top: -10px;
+    left: 30%;
+    width: 40%;
+    height: 22px;
+    background: #b69b6680;
+    transform: rotate(-5deg);
+}
+
+.album-photo img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4/5;
+    object-fit: cover;
+}
+
+.album-photo span {
+    display: block;
+    margin-top: 12px;
+    font-family: Georgia, serif;
+    font-style: italic;
+}
+
+.album-photo:hover {
+    transform: rotate(0) scale(1.06);
+    z-index: 3;
+}
+
+.project-status {
+    display: inline-block;
+    background: #e0c9a6;
+    color: #263d34;
+    padding: 5px 12px;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+/* Interactive photo viewer */
+
+#photo-viewer {
+    width: min(1000px, 95vw);
+    max-height: 94vh;
+    border: 0;
+    padding: 20px;
+    background: #252724;
+    color: #f5efe3;
+}
+
+#photo-viewer::backdrop {
+    background: #000d;
+    backdrop-filter: blur(8px);
+}
+
+.viewer-content {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+.viewer-content figure {
+    min-width: 0;
+    margin: 25px 0 0;
+    text-align: center;
+}
+
+#viewer-image {
+    display: block;
+    max-width: 100%;
+    max-height: 72vh;
+    margin: auto;
+    object-fit: contain;
+}
+
+.viewer-close,
+.viewer-arrow {
+    background: transparent;
+    color: white;
+    border: none;
+    font-size: 28px;
+    padding: 8px;
+}
+
+.viewer-close {
+    position: absolute;
+    top: -15px;
+    right: -5px;
+}
+
+#photo-counter {
+    padding-top: 10px;
+    letter-spacing: 3px;
+    font-size: 12px;
+}
+
+@media (max-width: 900px) {
+    .album-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .travel-collage {
+        width: min(100%, 500px);
+        margin: auto;
+    }
+}
+
+@media (max-width: 600px) {
+    .travel-collage {
+        min-height: 400px;
+    }
+
+    .travel-stamp {
+        padding: 12px;
+        font-size: 9px;
+    }
+
+    .travel-album {
+        padding: 65px 7%;
+    }
+
+    .album-grid {
+        gap: 22px;
+    }
+
+    .album-photo {
+        padding: 6px 6px 12px;
+    }
+
+    .album-photo span {
+        font-size: 12px;
+    }
+
+    .viewer-content {
+        gap: 4px;
+    }
+
+    .viewer-arrow {
+        font-size: 18px;
+        padding: 4px;
+    }
+}
+
+
+/* Artistic personal details */
+
+.portrait-composition {
+    position: relative;
+    transition: transform .4s ease;
+}
+
+.portrait-composition::before {
+    content: "";
+    position: absolute;
+    top: -15px;
+    left: 30%;
+    width: 40%;
+    height: 35px;
+    background: rgba(180, 151, 99, .48);
+    transform: rotate(-8deg);
+    z-index: 3;
+}
+
+.portrait-composition::after {
+    content: "✧";
+    position: absolute;
+    right: -22px;
+    bottom: 45px;
+    font-size: 65px;
+    color: var(--terracotta);
+}
+
+.portrait-composition:hover {
+    transform: rotate(0deg);
+}
+
+.personal-photo {
+    object-position: center;
+}
+
+.about {
+    position: relative;
+    overflow: hidden;
+}
+
+.about h2::after {
+    content: "✳";
+    display: inline-block;
+    margin-left: 15px;
+    font-size: 35px;
+    color: var(--terracotta);
+    vertical-align: top;
+}
+
+.about-grid > div:first-child::after {
+    content: "01 / 07 — 2026";
+    display: block;
+    margin-top: 40px;
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: var(--forest);
+    opacity: .7;
+}
+
+/* Fix overlapping travel collage */
+
+.travel-collage {
+    min-height: 0;
+    aspect-ratio: 1 / 1.12;
+}
+
+.photo-main img {
+    aspect-ratio: 4 / 4.5;
+}
+
+.collage-note {
+    bottom: -25px;
+}
+
+@media (max-width: 600px) {
+    .portrait-composition::after {
+        right: -10px;
+        font-size: 40px;
+    }
+
+    .travel-collage {
+        min-height: 400px;
+    }
+}
+
+
+/* ==================================
+   ARTISTIC PROJECT COLLECTION
+   ================================== */
+
+.project-cover {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    min-height: 340px;
+    box-shadow: 6px 8px 0 #263d341a;
+}
+
+.project-cover strong {
+    position: relative;
+    z-index: 3;
+    text-shadow: 2px 3px 12px #0003;
+}
+
+.project-cover span {
+    position: relative;
+    z-index: 3;
+}
+
+/* Ponti-Man */
+
+.ponti-cover {
+    background:
+        radial-gradient(circle at 75% 25%, #c8a45c30, transparent 40%),
+        #1c302a;
+}
+
+.ponti-cover::before {
+    content: "";
+    position: absolute;
+    inset: 20px;
+    border: 2px solid #c7ae7350;
+    background-image:
+        linear-gradient(90deg, #c7ae7325 2px, transparent 2px),
+        linear-gradient(#c7ae7325 2px, transparent 2px);
+    background-size: 45px 45px;
+    mask-image: linear-gradient(black, transparent);
+    z-index: -1;
+}
+
+.ponti-cover::after {
+    content: "";
+    position: absolute;
+    top: 25%;
+    right: 20%;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #f5d58a;
+    box-shadow:
+        0 0 25px #f5d58a,
+        -45px 0 0 -5px #d4b36b,
+        -90px 0 0 -5px #d4b36b,
+        0 45px 0 -5px #d4b36b,
+        0 90px 0 -5px #d4b36b;
+    animation: golden-light 3s infinite alternate;
+}
+
+@keyframes golden-light {
+    from { opacity: .5; }
+    to { opacity: 1; }
+}
+
+/* Movie-Picker */
+
+.movie-cover {
+    background:
+        radial-gradient(ellipse at 75% 15%, #a56d4d70, transparent 50%),
+        #25252d;
+}
+
+.movie-cover::before {
+    content: "";
+    position: absolute;
+    width: 150px;
+    height: 220px;
+    right: 5%;
+    top: -20px;
+    border-left: 12px dashed #e8dfcd55;
+    border-right: 12px dashed #e8dfcd55;
+    background:
+        repeating-linear-gradient(
+            transparent 0 65px,
+            #e8dfcd55 65px 69px
+        );
+    transform: rotate(25deg);
+    z-index: -1;
+}
+
+.movie-cover::after {
+    content: "ADMIT ONE";
+    position: absolute;
+    top: 35%;
+    right: 8%;
+    background: #c8ad81;
+    color: #292a30;
+    padding: 10px 18px;
+    font-family: Georgia, serif;
+    font-size: 12px;
+    letter-spacing: 3px;
+    border: 2px dashed #292a30;
+    transform: rotate(-12deg);
+}
+
+/* Qayta-Onde */
+
+.eco-cover {
+    background:
+        radial-gradient(circle at 80% 20%, #b8c29a55, transparent 45%),
+        #536249;
+}
+
+.eco-cover::before {
+    content: "";
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    right: -30px;
+    top: -30px;
+    border-radius: 50%;
+    background: #d2c49b;
+    opacity: .65;
+    z-index: -1;
+}
+
+.eco-cover::after {
+    content: "";
+    position: absolute;
+    width: 95px;
+    height: 180px;
+    top: 35px;
+    right: 45px;
+    background: #263d34;
+    border-radius: 100% 0 100% 0;
+    transform: rotate(25deg);
+    box-shadow:
+        -45px 45px 0 -12px #a3ad82,
+        45px -20px 0 -20px #c4c6a1;
+    opacity: .85;
+}
+
+/* Project card details */
+
+.project-card {
+    transition: transform .35s ease;
+}
+
+.project-card:hover {
+    transform: translateY(-5px);
+}
+
+.project-card h3 {
+    margin-bottom: 15px;
+}
+
+.project-card > .eyebrow {
+    color: var(--terracotta);
+}
+
+.project-cover:hover {
+    transform: none;
+}
+
+@media (max-width: 600px) {
+    .project-cover {
+        min-height: 280px;
+    }
+}
+
+
+/* Reading progress */
+
+.reading-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: var(--terracotta);
+    transform: scaleX(0);
+    transform-origin: left;
+    z-index: 100;
+    pointer-events: none;
+}
+
+
+/* Cinematic scroll animations */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(25px);
+    transition:
+        opacity .8s ease,
+        transform .8s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .reveal {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+
+/* Celestial editorial details */
+
+.hero-art::before {
+    content: "";
+    position: absolute;
+    width: 48%;
+    aspect-ratio: 1;
+    top: 0;
+    right: 0;
+    border: 1px solid #263d3440;
+    border-radius: 50%;
+    transform: rotate(-25deg) scaleY(.65);
+    z-index: 2;
+}
+
+.hero-art::after {
+    content: "";
+    position: absolute;
+    width: 55%;
+    aspect-ratio: 1;
+    top: -5%;
+    right: -4%;
+    border: 1px dashed #263d3435;
+    border-radius: 50%;
+    transform: rotate(35deg) scaleY(.8);
+    z-index: 2;
+}
+
+.hero-name {
+    display: inline-block;
+    padding: 8px 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+}
+
+.hero .eyebrow {
+    color: var(--terracotta);
+}
+
+.hero .text-link {
+    transition: letter-spacing .3s ease;
+}
+
+.hero .text-link:hover {
+    letter-spacing: 1.5px;
+}
+
+.chapter-label::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: currentColor;
+    opacity: .18;
+}
+
+@media (max-width: 600px) {
+    .hero-art::before,
+    .hero-art::after {
+        top: auto;
+        bottom: 8%;
+        width: 70%;
+    }
+}
+
+
+/* Cinematic mountain entrance */
+
+.mountain-back {
+    animation: mountain-rise 1.8s cubic-bezier(.2,.7,.2,1) .1s both;
+}
+
+.mountain-middle {
+    animation: mountain-rise 1.6s cubic-bezier(.2,.7,.2,1) .35s both;
+}
+
+.mountain-front {
+    animation: mountain-rise 1.4s cubic-bezier(.2,.7,.2,1) .6s both;
+}
+
+.sun {
+    animation: sun-rise 2s ease-out .2s both;
+}
+
+@keyframes mountain-rise {
+    from {
+        transform: translateY(100%);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.hero-content {
+    animation: hero-entrance 1.5s ease-out .3s both;
+}
+
+@keyframes hero-entrance {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* Personal scrapbook */
+
+.memories {
+    background: #d9ccb4;
+    position: relative;
+    overflow: hidden;
+}
+
+.memories h2 {
+    color: var(--forest);
+}
+
+.memories-intro {
+    max-width: 600px;
+    font-family: Georgia, serif;
+    font-size: 22px;
+    font-style: italic;
+}
+
+.sisters-story {
+    display: grid;
+    grid-template-columns: 1fr .85fr 1fr;
+    align-items: center;
+    gap: 35px;
+    margin: 70px 0;
+}
+
+.memory-polaroid {
+    position: relative;
+    padding: 14px 14px 24px;
+    background: var(--cream);
+    box-shadow: 8px 12px 20px #0002;
+    transition: transform .5s ease;
+}
+
+.memory-polaroid img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4/5;
+    object-fit: cover;
+}
+
+.memory-polaroid span {
+    display: block;
+    text-align: center;
+    font-family: Georgia, serif;
+    font-style: italic;
+    margin-top: 15px;
+}
+
+.memory-polaroid::before {
+    content: "";
+    position: absolute;
+    top: -15px;
+    left: 30%;
+    width: 40%;
+    height: 30px;
+    background: #ae925c80;
+    transform: rotate(-7deg);
+}
+
+.childhood-photo {
+    transform: rotate(-7deg);
+}
+
+.childhood-photo img {
+    aspect-ratio: 4/3;
+    object-fit: contain;
+    background: #ded4c0;
+    filter: sepia(.15);
+}
+
+.grown-photo {
+    transform: rotate(6deg);
+}
+
+.memory-polaroid:hover {
+    transform: rotate(0) scale(1.04);
+}
+
+.sisters-note {
+    text-align: center;
+    position: relative;
+}
+
+.sisters-note h3 {
+    font-size: clamp(30px, 3vw, 45px);
+    color: var(--forest);
+}
+
+.sisters-note em {
+    font-family: Georgia, serif;
+    color: #85442b;
+}
+
+.handwritten-star {
+    font-size: 60px;
+    color: var(--terracotta);
+}
+
+.aquarium-memory {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    align-items: center;
+    gap: 50px;
+    padding: 35px;
+    background: #203b49;
+    color: var(--cream);
+    border: 8px solid var(--cream);
+    box-shadow: 8px 10px 0 #0002;
+}
+
+.aquarium-memory img {
+    width: 100%;
+    display: block;
+}
+
+.aquarium-memory h3 {
+    font-size: clamp(30px, 4vw, 55px);
+}
+
+.ocean-decoration {
+    display: block;
+    color: #a5d6df;
+    font-size: 30px;
+    letter-spacing: 10px;
+    animation: ocean-glow 3s infinite alternate;
+}
+
+@keyframes ocean-glow {
+    from { opacity: .5; }
+    to { opacity: 1; }
+}
+
+@media (max-width: 800px) {
+    .sisters-story,
+    .aquarium-memory {
+        grid-template-columns: 1fr;
+    }
+
+    .memory-polaroid {
+        max-width: 400px;
+        margin: auto;
+    }
+
+    .aquarium-memory {
+        padding: 20px;
+        gap: 20px;
+    }
+}
+
+
+/* Academic memories */
+
+.school-memories {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px;
+    margin: 60px 0;
+}
+
+.school-memory {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 20px;
+    padding: 20px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+}
+
+.school-memory img {
+    width: 100%;
+    aspect-ratio: 3/4;
+    object-fit: cover;
+    border: 7px solid var(--cream);
+    box-shadow: 4px 6px 0 #0002;
+}
+
+.school-memory h3 {
+    color: var(--forest);
+}
+
+.golden-memory {
+    background: linear-gradient(135deg, #f5efe3, #d9c49a);
+}
+
+.gold-medal {
+    display: block;
+    color: #98701f;
+    font-size: 65px;
+    line-height: 1;
+    transition: transform .5s ease;
+}
+
+.golden-memory:hover .gold-medal {
+    transform: rotate(45deg) scale(1.1);
+}
+
+@media (max-width: 1000px) {
+    .school-memories {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 500px) {
+    .school-memory {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* ==================================
+   MY CINEMATIC UNIVERSE
+   ================================== */
+
+.cinematic-universe {
+    background: #182520;
+    color: var(--cream);
+    overflow: hidden;
+}
+
+.cinematic-universe h2 {
+    max-width: 900px;
+}
+
+.cinema-hint {
+    font-family: Georgia, serif;
+    font-style: italic;
+    color: #c8bda7;
+}
+
+.cinematic-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 25px;
+    margin-top: 50px;
+}
+
+.cinematic-card {
+    background: transparent;
+    border: 0;
+    color: var(--cream);
+    padding: 0;
+    min-width: 0;
+    text-align: left;
+    transition: transform .4s ease;
+}
+
+.cinematic-poster {
+    position: relative;
+    aspect-ratio: 2/3;
+    border: 5px solid #e8dfcd;
+    overflow: hidden;
+    isolation: isolate;
+    transition: box-shadow .5s ease;
+}
+
+.cinematic-poster img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    transition: transform .6s ease, filter .6s ease;
+}
+
+.cinematic-card strong {
+    display: block;
+    font-family: Georgia, serif;
+    font-size: 23px;
+    font-weight: normal;
+    margin-top: 8px;
+}
+
+.film-number {
+    display: block;
+    font-size: 9px;
+    letter-spacing: 2px;
+    margin-top: 18px;
+    color: #c9b99b;
+}
+
+.cinematic-card:is(:hover, :focus-visible, .active) {
+    transform: translateY(-12px);
+}
+
+.cinematic-card:is(:hover, :focus-visible, .active)
+.cinematic-poster img {
+    transform: scale(1.06);
+}
+
+.effect-layer,
+.effect-symbol {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .5s ease;
+}
+
+.cinematic-card:is(:hover, :focus-visible, .active)
+.effect-layer,
+.cinematic-card:is(:hover, :focus-visible, .active)
+.effect-symbol {
+    opacity: 1;
+}
+
+/* THE HUNGER GAMES — FIRE */
+
+.effect-fire:is(:hover, :focus-visible, .active)
+.cinematic-poster {
+    box-shadow: 0 0 35px #ff5a00aa;
+}
+
+.effect-fire .effect-layer {
+    background:
+        radial-gradient(ellipse at 10% 100%, #ff9c00bb, transparent 50%),
+        radial-gradient(ellipse at 90% 100%, #ff4100bb, transparent 45%),
+        linear-gradient(0deg, #e34d0080, transparent 55%);
+    mix-blend-mode: screen;
+    animation: fire-dance 1.8s infinite alternate;
+}
+
+.effect-fire .effect-symbol {
+    background-image:
+        radial-gradient(circle, #ffd67c 1px, transparent 3px),
+        radial-gradient(circle, #ff7900 2px, transparent 4px);
+    background-size: 43px 61px, 73px 89px;
+    animation: rising-embers 4s linear infinite;
+}
+
+@keyframes fire-dance {
+    from { transform: scaleY(.85); }
+    to { transform: scaleY(1.15); }
+}
+
+@keyframes rising-embers {
+    from { background-position: 0 0, 20px 0; }
+    to { background-position: 0 -122px, 20px -178px; }
+}
+
+/* HARRY POTTER — MAGIC */
+
+.effect-magic:is(:hover, :focus-visible, .active)
+.cinematic-poster {
+    box-shadow: 0 0 35px #e5cb7daa;
+}
+
+.effect-magic .effect-layer {
+    background-image:
+        radial-gradient(circle, #fff9c8 1px, transparent 3px),
+        radial-gradient(circle, #d7b45e 2px, transparent 4px);
+    background-size: 41px 47px, 79px 67px;
+    animation: magic-stars 5s linear infinite;
+}
+
+.effect-magic .effect-symbol {
+    inset: auto 15% 12% auto;
+    width: 5px;
+    height: 100px;
+    border-radius: 4px;
+    background: linear-gradient(#fff6ba, #b38b4d, #563a26);
+    transform: rotate(35deg);
+    box-shadow: 0 0 12px #eacb74;
+}
+
+.effect-magic .effect-symbol::before {
+    content: "✦";
+    position: absolute;
+    top: -38px;
+    left: -20px;
+    color: #fff5bd;
+    font-size: 42px;
+    text-shadow: 0 0 25px gold;
+    animation: wand-light 1.5s infinite alternate;
+}
+
+@keyframes magic-stars {
+    to { background-position: 82px -94px, -79px -134px; }
+}
+
+@keyframes wand-light {
+    from { transform: scale(.65) rotate(0deg); }
+    to { transform: scale(1.25) rotate(35deg); }
+}
+
+/* AVENGERS — GREEN ENERGY */
+
+.effect-energy:is(:hover, :focus-visible, .active)
+.cinematic-poster {
+    box-shadow: 0 0 40px #53ff7099;
+}
+
+.effect-energy .effect-layer {
+    background: radial-gradient(
+        ellipse,
+        transparent 25%,
+        #45ff6833 55%,
+        #42ff7399 100%
+    );
+    animation: energy-pulse 2s infinite alternate;
+}
+
+.effect-energy .effect-symbol {
+    inset: 15%;
+    border: 2px solid #79ff9a;
+    border-radius: 50%;
+    box-shadow: 0 0 25px #4cff75, inset 0 0 20px #4cff75;
+    animation: energy-ring 3s infinite ease-out;
+}
+
+@keyframes energy-pulse {
+    from { filter: brightness(.8); }
+    to { filter: brightness(1.4); }
+}
+
+@keyframes energy-ring {
+    from { transform: scale(.4); }
+    to { transform: scale(1.4); }
+}
+
+/* MAZE RUNNER — THE LABYRINTH */
+
+.effect-maze:is(:hover, :focus-visible, .active)
+.cinematic-poster {
+    box-shadow: 0 0 30px #a2b69b88;
+}
+
+.effect-maze .effect-layer {
+    background: linear-gradient(
+        0deg, #c7d8c8aa, transparent 55%
+    );
+    animation: maze-fog 3s infinite alternate;
+}
+
+.effect-maze .effect-symbol {
+    background: #20332cbb;
+    clip-path: polygon(
+        0 0, 25% 0, 25% 35%, 12% 35%,
+        12% 70%, 30% 70%, 30% 100%,
+        0 100%, 0 0,
+        100% 0, 100% 100%, 75% 100%,
+        75% 65%, 88% 65%, 88% 30%,
+        70% 30%, 70% 0
+    );
+    animation: maze-walls 3s infinite alternate;
+}
+
+@keyframes maze-fog {
+    from { transform: translateY(25%); }
+    to { transform: translateY(-5%); }
+}
+
+@keyframes maze-walls {
+    from { transform: scaleX(1.3); }
+    to { transform: scaleX(.85); }
+}
+
+/* ATTACK ON TITAN — THE STORM */
+
+.effect-titan:is(:hover, :focus-visible, .active)
+.cinematic-poster {
+    box-shadow: 0 0 35px #e94b32aa;
+}
+
+.effect-titan .effect-layer {
+    background:
+        radial-gradient(ellipse at 50% 0%, #ffb26999, transparent 55%),
+        linear-gradient(0deg, #7d1e1b99, transparent 60%);
+    animation: titan-storm 3s infinite alternate;
+}
+
+.effect-titan .effect-symbol {
+    inset: 0 0 auto auto;
+    width: 70%;
+    height: 70%;
+    background: #ffd3a3;
+    clip-path: polygon(
+        65% 0, 40% 35%, 58% 35%,
+        20% 100%, 78% 40%, 60% 40%, 90% 0
+    );
+    filter: drop-shadow(0 0 15px #ff623d);
+    animation: titan-lightning 3s infinite alternate;
+}
+
+@keyframes titan-storm {
+    from { transform: translateY(8%); }
+    to { transform: translateY(-8%); }
+}
+
+@keyframes titan-lightning {
+    from { transform: translateX(10%) scale(.85); }
+    to { transform: translateX(-5%) scale(1.05); }
+}
+
+@media (max-width: 1100px) {
+    .cinematic-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .cinematic-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 25px 15px;
+    }
+
+    .cinematic-card strong {
+        font-size: 18px;
+    }
+}
+
+
+/* ==================================
+   TENET — TIME INVERSION
+   ================================== */
+
+.tenet-feature {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    align-items: center;
+    gap: 70px;
+    max-width: 1000px;
+    margin: 70px auto 100px;
+    padding: 35px;
+    border: 1px solid #e8dfcd40;
+    background: #101c19;
+}
+
+.tenet-feature .cinematic-card {
+    width: 100%;
+    max-width: 400px;
+    margin: auto;
+}
+
+.tenet-feature .cinematic-poster {
+    border: 7px solid var(--cream);
+}
+
+.tenet-heading {
+    font-family: Georgia, serif;
+    font-size: clamp(50px, 8vw, 110px);
+    letter-spacing: .13em;
+    margin: 20px 0;
+}
+
+.tenet-description .eyebrow {
+    color: #d6b98b;
+}
+
+.tenet-director {
+    color: #c7c4b8;
+    letter-spacing: 2px;
+    font-size: 13px;
+}
+
+.time-divider {
+    color: #b85d36;
+    letter-spacing: 8px;
+    font-size: 25px;
+    margin: 25px 0;
+}
+
+.tenet-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.tenet-tags span {
+    border: 1px solid #e8dfcd50;
+    padding: 5px 12px;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.tenet-instruction {
+    font-family: Georgia, serif;
+    font-style: italic;
+    color: #c8bda7;
+    margin-top: 30px;
+}
+
+/* Red and blue timelines */
+
+.effect-tenet .effect-layer {
+    background: linear-gradient(
+        90deg,
+        #e53c4266,
+        transparent 45%,
+        transparent 55%,
+        #328bff66
+    );
+    mix-blend-mode: screen;
+}
+
+.effect-tenet:is(:hover, :focus-visible, .active)
+.cinematic-poster {
+    box-shadow:
+        -15px 0 40px #ff424266,
+        15px 0 40px #4287ff66;
+}
+
+.effect-tenet:is(:hover, :focus-visible, .active)
+.cinematic-poster img {
+    filter: contrast(1.2) saturate(.65);
+    transform: scale(1.06);
+}
+
+/* Two clocks */
+
+.time-clock {
+    position: absolute;
+    width: 65%;
+    aspect-ratio: 1;
+    top: 25%;
+    left: 17.5%;
+    border: 2px dashed currentColor;
+    border-radius: 50%;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .6s ease;
+}
+
+.time-clock::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 10%;
+    width: 2px;
+    height: 40%;
+    background: currentColor;
+    box-shadow: 0 0 12px currentColor;
+}
+
+.time-clock::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 30%;
+    height: 2px;
+    background: currentColor;
+}
+
+.clock-forward {
+    color: #ff6969;
+    animation: clock-spin 12s linear infinite paused;
+}
+
+.clock-reverse {
+    color: #70baff;
+    scale: .75;
+    animation: clock-spin 8s linear infinite reverse paused;
+}
+
+@keyframes clock-spin {
+    to { transform: rotate(360deg); }
+}
+
+.effect-tenet:is(:hover, :focus-visible, .active)
+.time-clock {
+    opacity: .85;
+    animation-play-state: running;
+}
+
+/* Particles moving in opposite directions */
+
+.time-particles {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    pointer-events: none;
+    background-image:
+        radial-gradient(circle, #ff7777 1px, transparent 3px),
+        radial-gradient(circle, #77baff 1px, transparent 3px);
+    background-size: 47px 59px, 67px 83px;
+    animation: reverse-particles 5s linear infinite paused;
+    transition: opacity .5s ease;
+}
+
+@keyframes reverse-particles {
+    to {
+        background-position: 0 -118px, 0 166px;
+    }
+}
+
+.effect-tenet:is(:hover, :focus-visible, .active)
+.time-particles {
+    opacity: 1;
+    animation-play-state: running;
+}
+
+.inversion-label {
+    position: absolute;
+    bottom: 8%;
+    left: 0;
+    right: 0;
+    text-align: center;
+    padding: 12px;
+    color: white;
+    background: #000b;
+    letter-spacing: 4px;
+    font-size: 12px;
+    opacity: 0;
+    transform: translateY(15px);
+    transition: opacity .5s, transform .5s;
+}
+
+.effect-tenet:is(:hover, :focus-visible, .active)
+.inversion-label {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (max-width: 800px) {
+    .tenet-feature {
+        grid-template-columns: 1fr;
+        padding: 20px;
+        gap: 30px;
+    }
+
+    .tenet-description {
+        text-align: center;
+    }
+
+    .tenet-tags {
+        justify-content: center;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .time-clock,
+    .time-particles {
+        animation: none !important;
+    }
+}
+
+
+/* TENET POSTER FIX */
+
+.tenet-poster {
+    position: relative;
+    display: block;
+    padding: 0;
+    min-height: 0;
+    overflow: hidden;
+    background: #101c19;
+    isolation: isolate;
+    transition: box-shadow .5s ease;
+}
+
+.tenet-poster img {
+    display: block;
+    width: 100%;
+    height: auto;
+    transition: transform .7s ease, filter .7s ease;
+}
+
+.tenet-poster::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        #ff333366,
+        transparent 50%,
+        #3388ff66
+    );
+    opacity: 0;
+    z-index: 1;
+    pointer-events: none;
+    transition: opacity .5s ease;
+}
+
+.tenet-poster:hover::before {
+    opacity: 1;
+}
+
+.tenet-poster:hover {
+    box-shadow:
+        -10px 0 30px #ff333366,
+        10px 0 30px #3388ff66;
+}
+
+.tenet-poster:hover img {
+    transform: scale(1.05);
+    filter: contrast(1.15);
+}
+
+.tenet-poster:hover .time-clock {
+    opacity: .85;
+    animation-play-state: running;
+}
+
+.tenet-poster:hover .time-particles {
+    opacity: 1;
+    animation-play-state: running;
+}
+
+.tenet-poster:hover .inversion-label {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.tenet-poster .time-clock,
+.tenet-poster .time-particles,
+.tenet-poster .inversion-label {
+    z-index: 2;
+}
+
+
+/* =================================
+   VINTAGE MUSIC PLAYER
+================================= */
+
+.soundtrack-intro {
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 21px;
+    margin-bottom: 40px;
+    opacity: 0.75;
+}
+
+.record-player {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border: 1px solid #b8ac94;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 24px 60px #30271920;
+    margin-top: 35px;
+}
+
+.turntable {
+    background: #e6dcc6;
+    color: #292c27;
+    padding: 40px;
+    text-align: center;
+}
+
+.player-edition {
+    font-size: 10px;
+    letter-spacing: 3px;
+    opacity: 0.65;
+}
+
+.record-stage {
+    position: relative;
+    width: min(100%, 320px);
+    aspect-ratio: 1;
+    margin: 35px auto;
+}
+
+.music-record {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    position: relative;
+    display: grid;
+    place-items: center;
+
+    background:
+        repeating-radial-gradient(
+            circle,
+            #202220 0px,
+            #202220 3px,
+            #343632 4px,
+            #202220 6px
+        );
+
+    box-shadow:
+        0 12px 25px #0004,
+        inset 0 0 30px #0008;
+
+    animation: record-spin 9s linear infinite;
+    animation-play-state: paused;
+}
+
+.music-record::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: conic-gradient(
+        transparent,
+        #ffffff18,
+        transparent,
+        #ffffff10,
+        transparent
+    );
+    pointer-events: none;
+}
+
+.record-center {
+    width: 34%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #b85f3d;
+    color: #f5edda;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: 4px double #e4ba91;
+}
+
+.record-center span {
+    font-family: Georgia, serif;
+    font-size: 32px;
+}
+
+.record-center small {
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.record-center::after {
+    content: "";
+    width: 7px;
+    height: 7px;
+    background: #e6dcc6;
+    border-radius: 50%;
+    margin-top: 8px;
+}
+
+.record-player.is-playing .music-record {
+    animation-play-state: running;
+}
+
+@keyframes record-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.tonearm {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 13px;
+    height: 65%;
+    border-radius: 8px;
+    background: linear-gradient(
+        90deg,
+        #756d60,
+        #d5c6a9,
+        #756d60
+    );
+    transform-origin: center 15px;
+    transform: rotate(-8deg);
+    transition: transform 0.8s ease;
+    box-shadow: 4px 5px 8px #0003;
+    pointer-events: none;
+}
+
+.tonearm::before {
+    content: "";
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    background: #756d60;
+    border: 4px solid #c8bda6;
+    border-radius: 50%;
+    top: -8px;
+    left: -8px;
+}
+
+.tonearm::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: -5px;
+    width: 23px;
+    height: 35px;
+    border-radius: 4px;
+    background: #333a32;
+}
+
+.record-player.is-playing .tonearm {
+    transform: rotate(25deg);
+}
+
+.now-playing h3 {
+    font-family: Georgia, serif;
+    font-size: clamp(25px, 4vw, 38px);
+    margin: 12px 0 5px;
+}
+
+.now-playing p {
+    opacity: 0.7;
+    margin-bottom: 25px;
+}
+
+.track-progress {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 12px;
+}
+
+.record-player input[type="range"] {
+    accent-color: #b85f3d;
+    cursor: pointer;
+    min-width: 0;
+}
+
+#music-progress {
+    flex: 1;
+}
+
+.player-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    margin: 25px 0;
+}
+
+.player-controls button {
+    border: none;
+    background: transparent;
+    color: #293e33;
+    font-size: 24px;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.player-controls button:hover {
+    transform: scale(1.12);
+}
+
+#play-track {
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    background: #263e33;
+    color: #f6efdf;
+    box-shadow: 0 5px 12px #0002;
+}
+
+.volume-control {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+#music-volume {
+    width: 110px;
+}
+
+#music-status {
+    font-size: 12px;
+    margin-top: 12px;
+}
+
+.playlist-panel {
+    background: #263e33;
+    color: #f4ead5;
+    padding: 45px;
+    display: flex;
+    flex-direction: column;
+}
+
+.playlist-panel h3 {
+    font-family: Georgia, serif;
+    font-size: clamp(30px, 4vw, 46px);
+    font-weight: normal;
+    margin: 20px 0 30px;
+}
+
+.playlist-track {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 35px 1fr 25px;
+    align-items: center;
+    gap: 12px;
+    padding: 20px 10px;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid #ffffff25;
+    color: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.3s, color 0.3s;
+}
+
+.playlist-track:hover {
+    background: #ffffff0d;
+}
+
+.playlist-track.active {
+    background: #ffffff12;
+    color: #e6b78b;
+}
+
+.track-number {
+    font-family: Georgia, serif;
+    font-style: italic;
+    opacity: 0.7;
+}
+
+.track-info strong {
+    display: block;
+    font-family: Georgia, serif;
+    font-weight: normal;
+    font-size: 21px;
+}
+
+.track-info small {
+    display: block;
+    margin-top: 6px;
+    opacity: 0.65;
+}
+
+.playlist-note {
+    margin-top: auto;
+    padding-top: 40px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.playlist-note span {
+    font-size: 35px;
+    color: #e6b78b;
+}
+
+.playlist-note p {
+    font-family: Georgia, serif;
+    font-style: italic;
+    line-height: 1.7;
+}
+
+.playlist-signature {
+    font-family: Georgia, serif;
+    font-style: italic;
+    color: #e6b78b;
+    text-align: right;
+    margin-top: 20px;
+}
+
+.record-player button:focus-visible,
+.record-player input:focus-visible {
+    outline: 2px solid #d49a6a;
+    outline-offset: 4px;
+}
+
+@media (max-width: 800px) {
+    .record-player {
+        grid-template-columns: 1fr;
+    }
+
+    .turntable,
+    .playlist-panel {
+        padding: 25px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .music-record {
+        animation: none !important;
+    }
+
+    .tonearm {
+        transition: none;
+    }
+}
+
