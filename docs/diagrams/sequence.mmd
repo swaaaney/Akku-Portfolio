@@ -1,0 +1,29 @@
+sequenceDiagram
+    actor Visitor
+    participant UI as Website Interface
+    participant JS as Application Logic
+    participant TR as Translation Dictionary
+    participant LS as Local Storage
+
+    Visitor->>UI: Open website
+    UI->>JS: Initialize application
+    JS->>LS: Read saved language
+    LS-->>JS: Language preference or null
+    JS->>TR: Request selected language
+    TR-->>JS: Translated content
+    JS-->>UI: Render website
+
+    Visitor->>UI: Select another language
+    UI->>JS: Change language
+    JS->>TR: Request translations
+    TR-->>JS: Return translated content
+    JS->>LS: Save language preference
+    JS-->>UI: Update content and metadata
+
+    Visitor->>UI: Select artwork
+    UI->>JS: Open gallery viewer
+    JS-->>UI: Display enlarged artwork
+
+    Visitor->>UI: Close artwork
+    UI->>JS: Close gallery viewer
+    JS-->>UI: Restore gallery view
