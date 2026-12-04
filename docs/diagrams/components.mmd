@@ -1,0 +1,19 @@
+flowchart TD
+    V["Visitor Browser"]
+    H["InfinityFree Hosting"]
+    HTML["index.html - Semantic Structure"]
+    CSS["styles.css - Visual Design"]
+    JS["script.js - Interaction Logic"]
+    TR["translations.js - Language Content"]
+    AS["Local Image Assets"]
+    LS["Browser Local Storage"]
+    EX["External Professional Links"]
+
+    V -->|HTTPS| H
+    H --> HTML
+    HTML --> CSS
+    HTML --> JS
+    HTML --> AS
+    JS --> TR
+    JS --> LS
+    HTML --> EX
